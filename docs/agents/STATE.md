@@ -7,11 +7,11 @@
 | Campo | Valor |
 |---|---|
 | Fase | 4 — Implementação incremental |
-| Lote | 2 — Ambiente reproduzível |
-| Tarefa atual | nenhuma (Lote 2 concluído: T-005, T-006, T-007 `DONE`) |
-| Branch de trabalho | `main` |
+| Lote | 3 — Catálogo ENG-* e núcleo |
+| Tarefa atual | T-008 `IN_PROGRESS` |
+| Branch de trabalho | `task/T-008-eng-standards-catalog` |
 | Último gate concluído | MERGE do Lote 2 (2026-11-20) |
-| Próximo gate | Ordem explícita para iniciar o Lote 3 (humano) |
+| Próximo gate | AUTO (`make check`) da T-008; depois MERGE do Lote 3 (humano) |
 
 ## Gates
 
@@ -29,14 +29,14 @@
 | Execução Lote 2 | 2026-11-20 | Iniciar o Lote 2; T-005 gera o lock em container efêmero do uv (opção a) | Usuário: "sim, opção a" |
 | MERGE Lote 2 | 2026-11-20 | Fast-forward T-005 → T-006 → T-007 na `main` (`189cd07`) | Usuário: "ok" |
 | Desvio aceito | 2026-11-20 | `make audit` falha com qualquer vulnerabilidade conhecida (o plano do Gate B dizia só HIGH/CRITICAL) | Usuário: "ok" |
+| Execução Lote 3 | 2026-11-20 | Iniciar o Lote 3 (T-008 → T-009 → T-010, branches empilhadas) | Usuário: "iniciar lote 3" |
 
 Exceção registrada: T-001 foi commitada direto na `main` (bootstrap do repositório), aprovada
 pelo Tech Lead. Commits de STATE UPDATE após merge gate seguem `pipeline.md` §1.
 
 ## Última decisão aprovada
 
-Merge do Lote 2 e desvio do pip-audit (falha com qualquer vulnerabilidade; exceções só com
-`--ignore-vuln <ID>` justificado na tarefa). Lotes 3 e 4 estão `TODO` e exigem ordem explícita.
+Execução do Lote 3 autorizada. O Lote 4 está `TODO` e exige ordem explícita.
 
 ## Pendências
 
@@ -52,4 +52,4 @@ nenhum
 
 ## Próxima ação
 
-Aguardar ordem explícita para o Lote 3 (T-008 catálogo ENG-*, T-009 núcleo, T-010 runs imutáveis).
+Implementar a T-008 (catálogo ENG-*), depois revisão do Tech Lead. T-009 e T-010 em seguida.

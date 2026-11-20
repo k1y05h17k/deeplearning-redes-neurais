@@ -22,13 +22,13 @@ Status conforme `execution-contracts.md` §1. Detalhes de cada tarefa em `tasks/
 | T-006 | `Dockerfile.cpu`, `compose.yaml` (perfil `cpu`), `.dockerignore`, `Makefile` | DONE | M | MÉDIO |
 | T-007 | Spike ROCm: `Dockerfile.rocm`, perfil `rocm`, `scripts/gpu_check.py`, ADR-0003 | DONE | L | MÉDIO |
 
-## Lote 3 — Catálogo ENG-* e núcleo · Gate B: plano aprovado; execução **não autorizada** (requer ordem explícita)
+## Lote 3 — Catálogo ENG-* e núcleo · Gate B: plano aprovado; execução autorizada (2026-11-20)
 
 | ID | Título | Status | Cx | Risco |
 |---|---|---|---|---|
-| T-008 | Catálogo `docs/engineering-standards/` (índice + domínios ativos) | TODO | L | BAIXO |
-| T-009 | `config`, `seeding`, `logging`, `device` + `tests/unit` | TODO | M | BAIXO |
-| T-010 | `runs.py` (runs imutáveis) + manifesto de dados + testes | TODO | M | BAIXO |
+| T-008 | Catálogo `docs/engineering-standards/` (índice + domínios ativos) | IN_PROGRESS | L | BAIXO |
+| T-009 | `config`, `seeding`, `logging`, `device` + `tests/unit` | READY | M | BAIXO |
+| T-010 | `runs.py` (runs imutáveis) + manifesto de dados + testes | READY | M | BAIXO |
 
 ## Lote 4 — Validação do framework · Gate B: plano aprovado; execução **não autorizada** (requer ordem explícita)
 

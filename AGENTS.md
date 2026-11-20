@@ -64,7 +64,7 @@ Política completa: `docs/agents/token-policy.md`.
 | `docs/agents/` | `STATE.md`, `BACKLOG.md`, tarefas, política de tokens, contratos, runlog |
 | `docs/adr/` | Decisões arquiteturais (ADR) |
 | `docs/architecture/` | Visão geral da arquitetura |
-| `docs/engineering-standards/` | Catálogo ENG-* (criado no Lote 3, T-008) |
+| `docs/engineering-standards/` | Catálogo ENG-* (índice em `README.md`; um arquivo por domínio ativo) |
 | `data/` `experiments/` `artifacts/` | Conteúdo não versionado; `data/raw` é imutável |
 
 ## 6. Comandos
