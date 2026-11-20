@@ -1,0 +1,43 @@
+# --- Segredos (ENG-SEC) ---------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Dados, experimentos e artefatos (ENG-DATA / ENG-EXP) -------------------
+# Conteúdo nunca é versionado; apenas a estrutura (.gitkeep).
+data/**
+!data/**/
+!data/**/.gitkeep
+experiments/**
+!experiments/.gitkeep
+artifacts/**
+!artifacts/.gitkeep
+
+# --- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# --- Notebooks --------------------------------------------------------------
+.ipynb_checkpoints/
+
+# --- Configuração local de ferramentas de agentes ---------------------------
+.claude/settings.local.json
+CLAUDE.local.md
+
+# --- IDE / SO ---------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
