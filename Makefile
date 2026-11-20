@@ -47,9 +47,10 @@ shell: ## Interactive shell in the CPU container
 	$(RUN_CPU) bash
 
 # --- Optional ROCm profile (ADR-0003); not part of `check`/`ci` --------------------
-RUN_ROCM := $(COMPOSE) --profile rocm run --rm dev-rocm
+RUN_ROCM     := $(COMPOSE) --profile rocm run --rm dev-rocm
+RUN_ROCM_NET := $(COMPOSE) --profile rocm run --rm dev-rocm-net
 
-.PHONY: build-rocm gpu-check shell-rocm
+.PHONY: build-rocm gpu-check shell-rocm audit-rocm
 
 build-rocm: ## Build the ROCm image (~40 GB base image)
 	$(COMPOSE) --profile rocm build dev-rocm
@@ -59,3 +60,11 @@ gpu-check: ## Validate PyTorch on the AMD GPU (JSON report)
 
 shell-rocm: ## Interactive shell in the ROCm container
 	$(RUN_ROCM) bash
+
+# Audits every Python package visible in the ROCm environment (image site-packages + venv),
+# not just uv.lock. Local labels (+rocm...) are stripped; packages absent from PyPI are reported
+# as skipped by pip-audit.
+audit-rocm: ## Known-vulnerability check of the ROCm environment (needs network)
+	$(RUN_ROCM_NET) sh -c 'python -m pip list --format=freeze --exclude-editable 2>/dev/null \
+		| sed -E "s/\+[a-z0-9.]+//" > /tmp/requirements.txt \
+		&& pip-audit --disable-pip --no-deps -r /tmp/requirements.txt'

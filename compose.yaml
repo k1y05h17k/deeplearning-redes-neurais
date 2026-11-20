@@ -76,3 +76,12 @@ services:
       - /dev/dri/renderD128
     group_add:
       - "${RENDER_GID:-991}"
+
+  # Network, no GPU devices: only for `make audit-rocm`.
+  dev-rocm-net:
+    <<: *hardening
+    profiles: ["rocm"]
+    image: deeplearning-redes-neurais:rocm
+    working_dir: /work
+    volumes: *mounts
+    environment: *env

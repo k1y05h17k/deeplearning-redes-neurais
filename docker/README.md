@@ -17,8 +17,12 @@ Ambiente canônico do projeto (ADR-0001). Nada é instalado no host além do Doc
 - Acesso mínimo: `/dev/kfd`, `/dev/dri/renderD128` e `group_add` do GID `render` do host
   (`RENDER_GID` no `.env`; confira com `getent group render`). Sem `privileged`, `ipc: host`,
   `seccomp=unconfined` ou capabilities extras.
-- `make build-rocm`, `make gpu-check` (relatório JSON; exit 0 = GPU validada), `make shell-rocm`.
-  Fora de `make check`/`make ci`.
+- Mesmo isolamento do perfil CPU (repositório somente leitura, `dev-rocm` sem rede).
+- `make build-rocm`, `make gpu-check` (relatório JSON; exit 0 = GPU validada), `make shell-rocm`,
+  `make audit-rocm` (pip-audit de todo o ambiente; pacotes AMD fora do PyPI aparecem como
+  pulados — ADR-0003). Fora de `make check`/`make ci`.
+- `renderD128` é o primeiro nó de renderização; em hosts com mais de uma GPU, confira
+  `/dev/dri/by-path`.
 
 ## Imagem CPU
 

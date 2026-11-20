@@ -25,6 +25,10 @@
 - **Não usados:** `privileged`, `/dev/dri` inteiro, grupo `video`, `ipc: host`,
   `seccomp=unconfined`, `SYS_PTRACE` — nenhum foi necessário para o teste.
 - O perfil é opcional e fica fora de `make check`/`make ci`; validação via `make gpu-check`.
+- Mesmo isolamento do perfil CPU: repositório somente leitura com overlays graváveis e
+  `network_mode: none` em `dev-rocm`. Um serviço `dev-rocm-net` (sem dispositivos de GPU, com rede)
+  existe só para `make audit-rocm`.
+- `make audit-rocm` audita todos os pacotes Python visíveis no ambiente ROCm (imagem + venv).
 
 ## Evidências (2026-11-20)
 
@@ -33,6 +37,9 @@
   `cuda:0`, 48 MiB alocados na GPU, valores finitos, diferença máxima vs. CPU 5,49e-4
   (atol 1e-2, rtol 1e-3).
 - Controle negativo: mesmos dispositivos **sem** o GID `render` → `torch.cuda.is_available() = False`.
+- Após o endurecimento (repo somente leitura, sem rede): `make gpu-check` → `ok: true` (mesmos valores).
+- `make audit-rocm` → 158 pacotes; 75 auditados sem vulnerabilidade conhecida; 83 pulados por não
+  estarem no PyPI (`rocm-sdk-*`, `amd-torch-device-*`, `amd-torchvision-device-*`, `rocm`, `apex`).
 - No container: `uid=1000`, `CapEff 0000000000000000`, `NoNewPrivs 1`; dispositivos com grupo 991.
 
 ## Alternativas consideradas
@@ -49,6 +56,9 @@
 - Negativas: imagem base de 39,6 GB (estimativa anterior: 15–25 GB); Python 3.14.4 na imagem
   ROCm vs. 3.14.10 no perfil CPU (mesma versão menor, patch diferente); torch do perfil ROCm não
   é governado pelo `uv.lock` (versão registrada aqui e, no futuro, em cada run).
+- **Risco residual aceito no LEVEL 1:** os 83 pacotes da AMD fora do PyPI e os pacotes do sistema
+  (dpkg) da imagem não são auditados por ferramenta; a confiança vem da origem oficial (AMD) e do
+  digest fixado. Reavaliar no LEVEL 2 (scanner de imagem, ex.: Trivy/Grype).
 - Determinismo bit a bit não é garantido na GPU; testes usam tolerância.
 - O tempo do matmul (154 ms) inclui inicialização do primeiro kernel; não é benchmark.
 

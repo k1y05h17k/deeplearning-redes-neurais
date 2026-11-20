@@ -23,6 +23,7 @@ COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv venv --system-site-packages --python /usr/bin/python3 /opt/venv \
+    && uv sync --frozen --group dev --no-install-package torch --no-install-project --no-build \
     && uv sync --frozen --group dev --no-install-package torch \
     && chown -R 1000:1000 /work
 # UID 1000 already exists in the base image (user `ubuntu`); GPU access comes from the host
