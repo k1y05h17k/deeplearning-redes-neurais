@@ -33,9 +33,11 @@ secrets: ## Scan git history for secrets (gitleaks)
 # Local version labels (e.g. torch 2.15.0+cpu) are not on PyPI; they are stripped so the
 # public release with the same source (and the same advisories) is audited instead of skipped.
 audit: ## Known-vulnerability check of locked dependencies (pip-audit; needs network)
-	$(RUN_NET) sh -c 'uv export --frozen --format requirements-txt --no-emit-project --no-hashes \
-		| sed -E "s/\+[a-z0-9.]+//" > /tmp/requirements.txt \
-		&& pip-audit --disable-pip --no-deps -r /tmp/requirements.txt'
+	$(RUN_NET) sh -c 'set -e; \
+		uv export --frozen --format requirements-txt --no-emit-project --no-hashes > /tmp/req.raw; \
+		sed -E "s/\+[a-z0-9.]+//" /tmp/req.raw > /tmp/requirements.txt; \
+		test -s /tmp/requirements.txt || { echo "audit: empty requirement list" >&2; exit 1; }; \
+		pip-audit --disable-pip --no-deps -r /tmp/requirements.txt'
 
 check: lint typecheck test secrets audit ## AUTO gate (blocking)
 

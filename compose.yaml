@@ -47,6 +47,10 @@ services:
     <<: *dev-cpu
     network_mode: none
 
-  # Network only for targets that need it (dependency audit).
+  # Network only for targets that need it (dependency audit). It mounts only the dependency
+  # manifests (read-only), so .env and the rest of the repository are not visible with network.
   dev-net:
     <<: *dev-cpu
+    volumes:
+      - ./pyproject.toml:/work/pyproject.toml:ro
+      - ./uv.lock:/work/uv.lock:ro

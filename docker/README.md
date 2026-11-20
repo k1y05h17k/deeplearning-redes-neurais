@@ -24,12 +24,16 @@ Ambiente canônico do projeto (ADR-0001). Nada é instalado no host além do Doc
   reescrever o que o host executa (`.git/hooks`, `Makefile`, `compose.yaml`, `docker/`,
   `.claude/`, `.agents/`). O ambiente virtual fica na imagem; caches de ferramentas em `/tmp`.
 - Rede: o serviço `dev` roda com `network_mode: none` (lint, typecheck, testes, shell); o
-  serviço `dev-net` tem rede e é usado só por `make audit`. O gitleaks roda com `--network none`.
+  serviço `dev-net` tem rede, monta **só** `pyproject.toml` e `uv.lock` (somente leitura) e é usado
+  só por `make audit`. O gitleaks roda com `--network none`.
 - `cap_drop: ALL`, `no-new-privileges`, sem `privileged`, sem portas, sem healthcheck (não há
   serviço persistente: containers são efêmeros, `run --rm`).
 - Limites configuráveis via `.env` (`DEV_CPUS`, `DEV_MEM_LIMIT`, `DEV_SHM_SIZE`).
 - O build não compila sdists de dependências (`--no-build`): só wheels do lock.
-- Residual: `.env`, se existir, é legível dentro do container (mitigado pela ausência de rede).
+- Residual: `.env`, se existir, é legível nos serviços sem rede (`dev`); os serviços com rede não
+  montam o repositório.
+- `make audit` falha se a lista de dependências exportada estiver vazia ou se a exportação falhar
+  (sem falso verde).
 
 ## Gates (`Makefile`)
 
