@@ -9,7 +9,7 @@ Tudo aqui é independente de ferramenta. Adaptadores apenas apontam para estes a
 | `orchestrator.md` | Procedimento do orquestrador e matriz de ativação seletiva |
 | `handoff-template.md` | Formato obrigatório de handoff entre papéis |
 | `roles/*.md` | Um arquivo por papel (capacidade disponível, não etapa obrigatória) |
-| `skills/next/SKILL.md` | Skill `/next` (Claude Code) / `$next` (Codex) |
+| `skills/next/SKILL.md` | Skill `/next` (Claude Code) / `$next` (Codex) — criada na T-003 |
 
 ## Adaptadores por ferramenta
 

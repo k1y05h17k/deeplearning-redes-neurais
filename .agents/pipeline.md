@@ -33,9 +33,8 @@ Até o Lote 2 existir, o AUTO gate é substituído pelas verificações listadas
 
 ## 3. Ativação seletiva
 
-Os 12 papéis são capacidades. O orquestrador escolhe o **menor conjunto** necessário
-(matriz em `orchestrator.md` §3). QA e Tech Lead participam de toda tarefa que altera código;
-o Tech Lead participa de toda tarefa.
+Os 12 papéis são capacidades. O orquestrador escolhe o **menor conjunto** necessário conforme a
+matriz de ativação, cuja única fonte é `orchestrator.md` §3.
 
 ## 4. Definição de pronto (tarefa)
 

@@ -14,7 +14,7 @@
 - Manter uma fonte de verdade por assunto e referenciar em vez de copiar:
   regras → `docs/engineering-standards/` · decisões → `docs/adr/` · estado → `STATE.md` ·
   processo → `.agents/` · como executar → `README.md`.
-- Manter `CLAUDE.md` < 200 linhas (meta interna: < 60) e `AGENTS.md` ≤ 120 linhas.
+- Respeitar os limites de tamanho de `docs/agents/token-policy.md` §3 (fonte única).
 - Verificar links internos quebrados nos arquivos tocados.
 
 ## Não deve

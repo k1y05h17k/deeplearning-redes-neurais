@@ -33,8 +33,8 @@ Valem para todo papel e toda tarefa. Cada regra tem ID estável para referência
 
 ## Ciclo de trabalho
 
-- **GR-12** — Máximo de 2 tentativas de correção por problema. Na falha da segunda: pare, resuma as
-  tentativas, registre evidências e hipóteses e escale (`pipeline.md` §5). Sem loops de autocorreção.
+- **GR-12** — Máximo de 2 tentativas de correção por problema; depois, escale conforme
+  `pipeline.md` §5. Sem loops de autocorreção.
 - **GR-13** — Todo papel encerra sua participação com um handoff no formato de
   `.agents/handoff-template.md`, anexado ao arquivo da tarefa.
 - **GR-14** — Não corrija silenciosamente problemas fora da sua responsabilidade: registre e
