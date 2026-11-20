@@ -18,7 +18,7 @@ DISCOVERY → REQUIREMENTS → ARCHITECTURE → [GATE A] → TASK PLANNING → [
 | QA | QA Engineer | Testes/verificações executados + evidências |
 | Tech Lead Review | Tech Lead Reviewer | `APPROVED` / `CHANGES_REQUESTED` / `BLOCKED` |
 | Documentation | Documentation Engineer (se a doc foi afetada) | Docs afetadas atualizadas |
-| State Update | Orchestrator | `STATE.md` + `runlog.md` atualizados |
+| State Update | Orchestrator | `STATE.md` + `runlog.md` atualizados; após o merge gate, commit `chore(state)` direto na `main` (exceção à regra de merges; a outra é o bootstrap da T-001, registrado no `STATE.md`) |
 
 ## 2. Gates
 
@@ -68,6 +68,7 @@ depois de cada revisor, o orquestrador registra e compara:
 ```bash
 git rev-parse HEAD; git status --porcelain --ignored; git for-each-ref; git stash list
 sha256sum .claude/settings.local.json ~/.claude/settings.json 2>&1
+git config --local --list; ls -la .git/hooks | sha256sum
 ```
 
 Se algo mudou, o veredicto é **descartado**, a mudança é revertida com autorização do usuário e

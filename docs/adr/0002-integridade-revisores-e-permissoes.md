@@ -50,7 +50,8 @@ pelo modelo.
   `git stash drop/clear` sem ask. `docker run --privileged=true` é coberto pelo ask de `docker run`.
 - A verificação de integridade cobre arquivos ignorados (`--ignored`), refs, stash e os dois
   arquivos de settings que dão permissões persistentes (`.claude/settings.local.json`,
-  `~/.claude/settings.json`). Ela não cobre escrita arbitrária fora do repositório.
+  `~/.claude/settings.json`), além de `.git/config` e `.git/hooks/` (execução persistente via Git).
+  Ela não cobre escrita arbitrária em outros locais fora do repositório.
 
 ## Critério de revisão
 

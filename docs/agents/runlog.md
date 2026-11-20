@@ -22,3 +22,5 @@ Tokens: `medido: N` · `estimado: ~N` · `não medido`. Nunca inventar valores (
 | 2026-11-20 | Lote 1 | Orchestrator | claude-code | 1 | MERGE gate: fast-forward na main (db9e867) | não medido | Ok do usuário |
 | 2026-11-20 | T-003a | MLOps Engineer | claude-code | 1 | Implementado | não medido | Teste-canário de Read negado |
 | 2026-11-20 | T-003a | Security Reviewer | claude-code (subagente) | 1 | 0 BLOCKER/HIGH; 1 MEDIUM novo; 3 LOW | medido: 48.849 (subagente, acumulado T-003 + T-003a) | — |
+| 2026-11-20 | T-003a | Tech Lead Reviewer | claude-code (subagente) | 1 | CHANGES_REQUESTED | medido: 119.147 (subagente, acumulado desde o Lote 1) | — |
+| 2026-11-20 | T-003a | QA Engineer | claude-code (`claude -p`) | 1 | Critério 6 OK (3 DENIED, controle ALLOWED) | não medido | Tentativa 2 de 2 |

@@ -24,7 +24,7 @@
 | B (T-003a) | 2026-11-20 | Opção (a) para os achados MEDIUM de segurança: nova tarefa T-003a antes do Lote 2 | Usuário: "ok" |
 
 Exceção registrada: T-001 foi commitada direto na `main` (bootstrap do repositório), aprovada
-pelo Tech Lead. Commits de STATE UPDATE após merge gate são feitos na `main` (pipeline §1).
+pelo Tech Lead. Commits de STATE UPDATE após merge gate seguem `pipeline.md` §1.
 
 ## Última decisão aprovada
 
@@ -33,8 +33,11 @@ Lotes 2, 3 e 4 estão `TODO` e exigem ordem explícita antes de iniciar.
 
 ## Pendências
 
-1. Implementar e revisar a T-003a.
-2. Verificação manual pelo usuário: `$next` no Codex (T-003, critério 5).
+1. Concluir a revisão da T-003a (conferência final do Tech Lead; tentativa 2 de 2).
+2. **Decisão do usuário**: lacunas LOW de permissão listadas no ADR-0002 (variantes de `.env`,
+   `*.p12`, `credentials*.json`, `git -c … push`, `python -m pip`, `uv add/sync`, `conda`,
+   `git checkout .`, `git stash drop/clear`) — aplicar numa tarefa ou aceitar como residual.
+3. Verificação manual pelo usuário: `$next` no Codex (T-003, critério 5).
 
 ## Bloqueadores
 
