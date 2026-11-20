@@ -8,10 +8,10 @@
 |---|---|
 | Fase | 4 — Implementação incremental |
 | Lote | 3 — Catálogo ENG-* e núcleo |
-| Tarefa atual | T-008 `IN_REVIEW` |
+| Tarefa atual | T-008 `AWAITING_MERGE` |
 | Branch de trabalho | `task/T-008-eng-standards-catalog` |
-| Último gate concluído | MERGE do Lote 2 (2026-11-20) |
-| Próximo gate | AUTO (`make check`) da T-008; depois MERGE do Lote 3 (humano) |
+| Último gate concluído | AUTO da T-008 (`make check`, saída 0, 2026-11-20) |
+| Próximo gate | AUTO da T-009; MERGE ao fim do Lote 3 (humano) |
 
 ## Gates
 
@@ -52,4 +52,4 @@ nenhum
 
 ## Próxima ação
 
-Implementar a T-008 (catálogo ENG-*), depois revisão do Tech Lead. T-009 e T-010 em seguida.
+Implementar a T-009 sobre a T-008 revisada. Em seguida, executar a T-010 e apresentar o Lote 3 para o gate de merge.

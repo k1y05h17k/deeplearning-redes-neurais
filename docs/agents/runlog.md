@@ -41,3 +41,4 @@ Tokens: `medido: N` · `estimado: ~N` · `não medido`. Nunca inventar valores (
 | 2026-11-20 | T-006, T-007 | Tech Lead Reviewer | claude-code (subagente) | 3 | APPROVED ×2 | medido: 187.278 (subagente, acumulado) | — |
 | 2026-11-20 | T-005..T-007 | Orchestrator | claude-code | 1 | MERGE gate: fast-forward na main (`189cd07`); desvio do pip-audit aceito | não medido | Ok do usuário |
 | 2026-11-20 | T-008 | Documentation Engineer + Software Architect | claude-code | 1 | Catálogo ENG-* implementado; `make check` e `make ci` verdes | não medido | — |
+| 2026-11-20 | T-008 | Tech Lead Reviewer | codex | 1 | APPROVED; make check EXIT=0 em `25d4e6a` | não medido | Revisão cruzada |
