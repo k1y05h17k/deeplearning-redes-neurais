@@ -8,10 +8,10 @@
 |---|---|
 | Fase | 4 — Implementação incremental |
 | Lote | 1 — Fundação e camada de agentes |
-| Tarefa atual | nenhuma em execução; T-002, T-003, T-004 em `IN_REVIEW` (rodada 2 pendente) |
+| Tarefa atual | nenhuma em execução; T-002, T-003 `AWAITING_MERGE`; T-004 `IN_REVIEW` (conferência final) |
 | Branch de trabalho | `task/T-004-state-and-adrs` (empilhada sobre T-003 → T-002 → `main`) |
 | Último gate concluído | Gate B (2026-11-20) |
-| Próximo gate | Revisão do Tech Lead (rodada 2) → depois MERGE do Lote 1 (humano) |
+| Próximo gate | Conferência final T-004 (Tech Lead) → MERGE do Lote 1 (humano) |
 
 ## Gates
 
@@ -31,7 +31,7 @@ Lotes 2, 3 e 4 estão `TODO` e exigem ordem explícita antes de iniciar.
 
 ## Pendências
 
-1. Revisão do Tech Lead, rodada 2, para T-002, T-003, T-004 (correções da rodada 1 aplicadas).
+1. Tech Lead: conferir o handoff de QA da rodada 2 da T-004 (tentativa 2 de 2).
 2. **Decisão do usuário**: achados MEDIUM do Security Reviewer na T-003 (permissões em
    `.claude/settings.json` e Bash dos subagentes revisores) — ver `tasks/T-003.md`.
 3. Merge gate do Lote 1 (fast-forward T-002 → T-003 → T-004 na `main`) — requer ok do usuário.

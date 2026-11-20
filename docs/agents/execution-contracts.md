@@ -7,8 +7,8 @@ documentos referenciam este arquivo.
 
 | Status | Significado | Quem define |
 |---|---|---|
-| `TODO` | Planejada; lote ainda sem Gate B | Orchestrator |
-| `READY` | Lote com Gate B aprovado; pode iniciar quando o usuário mandar | Orchestrator |
+| `TODO` | Planejada; execução do lote ainda não autorizada pelo usuário | Orchestrator |
+| `READY` | Execução do lote autorizada (Gate B); pode iniciar | Orchestrator |
 | `IN_PROGRESS` | Em implementação na branch da tarefa | Orchestrator |
 | `IN_REVIEW` | Implementada; em QA / Security / Tech Lead | Orchestrator |
 | `AWAITING_MERGE` | Tech Lead `APPROVED`; aguardando ok do usuário para merge | Tech Lead |
