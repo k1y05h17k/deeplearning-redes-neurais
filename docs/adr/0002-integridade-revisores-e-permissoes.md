@@ -49,6 +49,9 @@ pelo modelo.
   `python -m pip install`, `uv add`, `uv sync`, `conda install`, `git checkout .`,
   `git checkout HEAD -- …`, `git stash drop`, `git stash clear`. `docker run --privileged=true`
   segue coberto pelo ask de `docker run`. Outras variantes continuam possíveis (ver risco residual).
+- **LOW residual da T-003b — aceito pelo usuário (2026-11-20, "aceitar"):** sem regra para
+  `git checkout <ref> -- f`, `git checkout -f`, `git switch --discard-changes`, `.env.test`,
+  `.env.staging`. Reavaliar junto com o critério de revisão deste ADR.
 - A verificação de integridade cobre arquivos ignorados (`--ignored`), refs, stash e os dois
   arquivos de settings que dão permissões persistentes (`.claude/settings.local.json`,
   `~/.claude/settings.json`), além de `.git/config` e `.git/hooks/` (execução persistente via Git).

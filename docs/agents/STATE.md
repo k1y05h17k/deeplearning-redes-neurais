@@ -24,6 +24,7 @@
 | B (T-003a) | 2026-11-20 | Opção (a) para os achados MEDIUM de segurança: nova tarefa T-003a antes do Lote 2 | Usuário: "ok" |
 | MERGE T-003a | 2026-11-20 | Fast-forward da T-003a na `main` | Usuário: "1 ok" |
 | B (T-003b) | 2026-11-20 | Aplicar as lacunas LOW do ADR-0002 numa tarefa antes do Lote 2 | Usuário: "2a" |
+| Risco aceito | 2026-11-20 | LOW residual da T-003b registrado no ADR-0002 | Usuário: "aceitar" |
 
 Exceção registrada: T-001 foi commitada direto na `main` (bootstrap do repositório), aprovada
 pelo Tech Lead. Commits de STATE UPDATE após merge gate seguem `pipeline.md` §1.
@@ -36,9 +37,7 @@ Lotes 2, 3 e 4 estão `TODO` e exigem ordem explícita antes de iniciar.
 ## Pendências
 
 1. Merge gate da T-003b (fast-forward na `main`) — requer ok do usuário.
-2. Decisão opcional do usuário: LOW residual da T-003b (`git checkout <ref> -- f`, `-f`,
-   `git switch --discard-changes`, `.env.test`/`.env.staging`).
-3. Verificação manual pelo usuário: `$next` no Codex (T-003, critério 5).
+2. Verificação manual pelo usuário: `$next` no Codex (T-003, critério 5).
 
 ## Bloqueadores
 
