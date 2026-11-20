@@ -8,10 +8,10 @@
 |---|---|
 | Fase | 4 — Implementação incremental |
 | Lote | 1 — Fundação e camada de agentes |
-| Tarefa atual | T-003b — Lacunas LOW de permissão (`AWAITING_MERGE`, Tech Lead APPROVED) |
-| Branch de trabalho | `task/T-003b-permission-gaps` (base `main`) |
-| Último gate concluído | MERGE da T-003a (2026-11-20) |
-| Próximo gate | MERGE da T-003b (humano) |
+| Tarefa atual | nenhuma — Lote 1 concluído (T-001..T-004, T-003a, T-003b em `DONE`) |
+| Branch de trabalho | `main` |
+| Último gate concluído | MERGE da T-003b (2026-11-20) |
+| Próximo gate | Ordem explícita para iniciar o Lote 2 (humano) |
 
 ## Gates
 
@@ -25,19 +25,19 @@
 | MERGE T-003a | 2026-11-20 | Fast-forward da T-003a na `main` | Usuário: "1 ok" |
 | B (T-003b) | 2026-11-20 | Aplicar as lacunas LOW do ADR-0002 numa tarefa antes do Lote 2 | Usuário: "2a" |
 | Risco aceito | 2026-11-20 | LOW residual da T-003b registrado no ADR-0002 | Usuário: "aceitar" |
+| MERGE T-003b | 2026-11-20 | Fast-forward da T-003b na `main` | Usuário: "sim" |
 
 Exceção registrada: T-001 foi commitada direto na `main` (bootstrap do repositório), aprovada
 pelo Tech Lead. Commits de STATE UPDATE após merge gate seguem `pipeline.md` §1.
 
 ## Última decisão aprovada
 
-Lacunas LOW de permissão (ADR-0002) serão aplicadas pela T-003b antes do Lote 2.
+Lacunas LOW aplicadas (T-003b); LOW residual aceito como risco (ADR-0002).
 Lotes 2, 3 e 4 estão `TODO` e exigem ordem explícita antes de iniciar.
 
 ## Pendências
 
-1. Merge gate da T-003b (fast-forward na `main`) — requer ok do usuário.
-2. Verificação manual pelo usuário: `$next` no Codex (T-003, critério 5).
+1. Verificação manual pelo usuário: `$next` no Codex (T-003, critério 5).
 
 ## Bloqueadores
 
@@ -45,5 +45,6 @@ nenhum
 
 ## Próxima ação
 
-Aguardar ok do usuário para o merge da T-003b. Depois, aguardar ordem explícita para iniciar
-o Lote 2.
+Aguardar ordem explícita do usuário para iniciar o Lote 2 (T-005: `pyproject.toml` + `uv.lock`;
+T-006: perfil Docker CPU + `Makefile`; T-007: spike ROCm). O Lote 2 baixa imagens Docker (15–25 GB)
+e pacotes PyPI.

@@ -12,7 +12,7 @@ Status conforme `execution-contracts.md` §1. Detalhes de cada tarefa em `tasks/
 | T-003 | Adaptadores Claude Code / Codex | DONE | M | BAIXO |
 | T-004 | Estado, contratos e ADRs | DONE | S | BAIXO |
 | T-003a | Endurecimento de permissões (achados MEDIUM/LOW do Security na T-003) | DONE | S | BAIXO |
-| T-003b | Fechar lacunas LOW de permissão (ADR-0002) | AWAITING_MERGE | S | BAIXO |
+| T-003b | Fechar lacunas LOW de permissão (ADR-0002) | DONE | S | BAIXO |
 
 ## Lote 2 — Ambiente reproduzível · Gate B: plano aprovado; execução **não autorizada** (requer ordem explícita)
 
