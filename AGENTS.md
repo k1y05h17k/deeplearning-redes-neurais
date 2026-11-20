@@ -69,9 +69,11 @@ Política completa: `docs/agents/token-policy.md`.
 
 ## 6. Comandos
 
-Ainda não há ambiente executável. O Lote 2 adiciona Docker (perfis `cpu` e `rocm`) e:
-`make check` (gate automático bloqueante) e `make ci`. Até lá, verificações são feitas com
-comandos de leitura (`git`, `wc`, `grep`) registrados como evidência na tarefa.
+Tudo roda em containers (`docker/README.md`); não instale nada no host.
+
+- `make check` — gate AUTO bloqueante (lint, typecheck, test, secrets, audit).
+- `make ci` — build da imagem CPU + `make check`.
+- `make shell` — shell no container CPU. `make help` lista os demais alvos.
 
 ## 7. Git
 

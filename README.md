@@ -27,8 +27,14 @@ Engineering framework orientado a agentes para um projeto de Machine Learning / 
 
 ## Como executar
 
-O ambiente reproduzível (Docker, perfis `cpu` e `rocm`) e o comando `make ci` serão adicionados no Lote 2.
-Até lá, não há código executável.
+Pré-requisitos: Docker Engine + Docker Compose. Nada é instalado no host.
+
+```bash
+make ci      # build da imagem CPU + lint, typecheck, testes, secrets, audit
+make shell   # shell no container de desenvolvimento
+```
+
+Detalhes dos perfis e alvos: [`docker/README.md`](docker/README.md).
 
 ## Retomar o trabalho
 

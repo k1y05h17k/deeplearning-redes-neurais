@@ -1,0 +1,24 @@
+# Profiles: `cpu` (default for development and CI). The `rocm` profile is added by T-007.
+# No persistent services: containers are run on demand with `docker compose run --rm`.
+name: deeplearning-redes-neurais
+
+services:
+  dev:
+    profiles: ["cpu"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.cpu
+      target: dev
+    image: deeplearning-redes-neurais:cpu
+    working_dir: /work
+    volumes:
+      # Code, configs, tests, data and experiments live in the repository tree; the virtual
+      # environment lives in the image (/opt/venv), so nothing is installed on the host.
+      - ./:/work
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    cpus: ${DEV_CPUS:-12}
+    mem_limit: ${DEV_MEM_LIMIT:-24g}
+    shm_size: ${DEV_SHM_SIZE:-8g}
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]

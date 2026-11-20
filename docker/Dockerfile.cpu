@@ -1,0 +1,41 @@
+# syntax=docker/dockerfile:1
+# CPU development image (default profile). See docker/README.md and ADR-0001.
+# Base images are pinned by digest (ENG-CONTAINER). Update tag + digest together.
+
+ARG PYTHON_IMAGE=python:3.14-slim-trixie@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f
+ARG UV_IMAGE=ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:da0f1f04404173d7d2fa158112e09624d5a80262efa86c89882b68389dfd44eb
+
+FROM ${UV_IMAGE} AS uv
+
+# --- deps: resolve the locked environment (cached layer) ----------------------
+FROM ${PYTHON_IMAGE} AS deps
+COPY --from=uv /usr/local/bin/uv /usr/local/bin/uv
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PYTHON_DOWNLOADS=never
+WORKDIR /work
+COPY pyproject.toml uv.lock README.md ./
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --frozen --no-install-project --group dev
+
+# --- dev: project installed in editable mode, non-root user -------------------
+FROM ${PYTHON_IMAGE} AS dev
+ARG UID=1000
+ARG GID=1000
+COPY --from=uv /usr/local/bin/uv /usr/local/bin/uv
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_PYTHON_DOWNLOADS=never \
+    UV_NO_SYNC=1 \
+    PATH=/opt/venv/bin:$PATH \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+RUN groupadd --gid "${GID}" app && useradd --uid "${UID}" --gid "${GID}" --create-home app
+COPY --from=deps /opt/venv /opt/venv
+WORKDIR /work
+COPY pyproject.toml uv.lock README.md ./
+COPY src ./src
+RUN uv sync --frozen --group dev \
+    && chown -R app:app /work
+USER app
+CMD ["python", "-c", "import deeplearning_redes_neurais as p; print(p.__version__)"]

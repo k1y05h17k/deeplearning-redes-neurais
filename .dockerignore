@@ -1,0 +1,7 @@
+# Build context: only what the images need (pyproject, lock, README, src).
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src/
+src/**/__pycache__/

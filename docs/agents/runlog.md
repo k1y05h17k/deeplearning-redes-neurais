@@ -32,3 +32,4 @@ Tokens: `medido: N` · `estimado: ~N` · `não medido`. Nunca inventar valores (
 | 2026-11-20 | T-003b | QA Engineer | claude-code (`claude -p`) | 1 | Teste discriminante da regra ask OK | não medido | — |
 | 2026-11-20 | T-003b | Orchestrator | claude-code | 1 | MERGE gate: fast-forward na main | não medido | Ok do usuário |
 | 2026-11-20 | T-005 | MLOps Engineer | claude-code | 1 | Implementado | não medido | Lock em container efêmero do uv |
+| 2026-11-20 | T-006 | MLOps Engineer | claude-code | 2 | Implementado; `make ci` verde | não medido | Tentativa 1: torch pulado pelo pip-audit |
