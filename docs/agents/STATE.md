@@ -8,7 +8,7 @@
 |---|---|
 | Fase | 4 — Implementação incremental |
 | Lote | 1 — Fundação e camada de agentes |
-| Tarefa atual | T-003a — Endurecimento de permissões (`IN_PROGRESS`) |
+| Tarefa atual | T-003a — Endurecimento de permissões (`IN_REVIEW`) |
 | Branch de trabalho | `task/T-003a-permission-hardening` (base `main`) |
 | Último gate concluído | MERGE do Lote 1 (2026-11-20) |
 | Próximo gate | Revisões da T-003a (Security, Tech Lead) → MERGE da T-003a (humano) |

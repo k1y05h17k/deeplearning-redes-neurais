@@ -43,6 +43,14 @@ pelo modelo.
 - Negativas: mais confirmações em `rm`, `docker run` e `docker compose` diretos (via `make` não há prompt).
 - **Risco residual (aceito no LEVEL 1):** um comando Bash ainda pode ler `.env` ou contornar padrões
   (`/bin/rm`, `sh -c`). Mitigação: GR-05, gates humanos, `.env` sem segredos reais no LEVEL 1.
+- **Lacunas conhecidas nas regras (revisão de segurança da T-003a, LOW, pendentes de decisão do
+  usuário):** sem deny de Read para `.env.production`/`.env.development`, `*.p12`,
+  `credentials*.json`; `git --no-pager push` e `git -c k=v push` escapam do deny; `python -m pip`,
+  `uv add`/`uv sync` e `conda install` sem ask; `git checkout .`, `git checkout HEAD -- f`,
+  `git stash drop/clear` sem ask. `docker run --privileged=true` é coberto pelo ask de `docker run`.
+- A verificação de integridade cobre arquivos ignorados (`--ignored`), refs, stash e os dois
+  arquivos de settings que dão permissões persistentes (`.claude/settings.local.json`,
+  `~/.claude/settings.json`). Ela não cobre escrita arbitrária fora do repositório.
 
 ## Critério de revisão
 
