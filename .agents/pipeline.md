@@ -60,3 +60,8 @@ Nenhuma avaliação depende apenas de quem implementou. Ordem de preferência:
 1. Revisão cruzada entre ferramentas (Codex revisa trabalho do Claude Code, ou vice-versa).
 2. Subagente revisor com contexto isolado (recebe só handoff + diff).
 3. Em todos os casos, a evidência final é a saída de comandos executados.
+
+**Integridade dos revisores (ADR-0002):** revisores têm Bash para inspecionar o diff e rodar
+verificações, mas não podem alterar o repositório. Antes e depois de cada revisor, o orquestrador
+registra `git rev-parse HEAD` e `git status --porcelain`. Se algo mudou, o veredicto é
+**descartado**, a mudança é revertida com autorização do usuário e o fato é registrado na tarefa.

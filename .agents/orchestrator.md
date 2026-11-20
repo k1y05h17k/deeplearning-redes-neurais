@@ -12,6 +12,7 @@ No Claude Code e no Codex, é a **sessão principal**.
 5. **Preparar branch** — `task/T-NNN-slug` a partir da base indicada na tarefa.
 6. **Executar papéis** em sequência, entregando a cada um apenas o handoff anterior e o necessário.
 7. **Aplicar gates** — AUTO gate; QA; Tech Lead. Falha bloqueante interrompe a sequência.
+   Envolva cada revisor na verificação de integridade de `pipeline.md` §6.
 8. **Consolidar** — anexar handoffs; atualizar `STATE.md` e `runlog.md`.
 9. **Parar** — apresentar resultado ao usuário. Nunca iniciar a próxima tarefa ou lote sem ordem.
 

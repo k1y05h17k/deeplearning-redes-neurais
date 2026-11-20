@@ -4,6 +4,11 @@
 !.env.example
 *.pem
 *.key
+*.p12
+id_rsa*
+.netrc
+kaggle.json
+credentials*.json
 
 # --- Dados, experimentos e artefatos (ENG-DATA / ENG-EXP) -------------------
 # Conteúdo nunca é versionado; apenas a estrutura (.gitkeep).
