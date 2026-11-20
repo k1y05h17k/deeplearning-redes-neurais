@@ -7,11 +7,11 @@
 | Campo | Valor |
 |---|---|
 | Fase | 4 — Implementação incremental |
-| Lote | 1 — Fundação e camada de agentes |
-| Tarefa atual | nenhuma — Lote 1 concluído (T-001..T-004, T-003a, T-003b em `DONE`) |
-| Branch de trabalho | `main` |
+| Lote | 2 — Ambiente reproduzível |
+| Tarefa atual | T-005 — `pyproject.toml` + `uv.lock` (`IN_REVIEW`) |
+| Branch de trabalho | `task/T-005-pyproject-uv-lock` (base `main`) |
 | Último gate concluído | MERGE da T-003b (2026-11-20) |
-| Próximo gate | Ordem explícita para iniciar o Lote 2 (humano) |
+| Próximo gate | Revisões do Lote 2 → MERGE (humano) |
 
 ## Gates
 
@@ -26,6 +26,7 @@
 | B (T-003b) | 2026-11-20 | Aplicar as lacunas LOW do ADR-0002 numa tarefa antes do Lote 2 | Usuário: "2a" |
 | Risco aceito | 2026-11-20 | LOW residual da T-003b registrado no ADR-0002 | Usuário: "aceitar" |
 | MERGE T-003b | 2026-11-20 | Fast-forward da T-003b na `main` | Usuário: "sim" |
+| Execução Lote 2 | 2026-11-20 | Iniciar o Lote 2; T-005 gera o lock em container efêmero do uv (opção a) | Usuário: "sim, opção a" |
 
 Exceção registrada: T-001 foi commitada direto na `main` (bootstrap do repositório), aprovada
 pelo Tech Lead. Commits de STATE UPDATE após merge gate seguem `pipeline.md` §1.
@@ -45,6 +46,5 @@ nenhum
 
 ## Próxima ação
 
-Aguardar ordem explícita do usuário para iniciar o Lote 2 (T-005: `pyproject.toml` + `uv.lock`;
-T-006: perfil Docker CPU + `Makefile`; T-007: spike ROCm). O Lote 2 baixa imagens Docker (15–25 GB)
-e pacotes PyPI.
+T-005 implementada; seguir para T-006 (perfil CPU + Makefile), empilhada sobre T-005.
+Revisões do lote e merge gate ao final.

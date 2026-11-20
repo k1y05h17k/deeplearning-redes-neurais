@@ -31,3 +31,4 @@ Tokens: `medido: N` · `estimado: ~N` · `não medido`. Nunca inventar valores (
 | 2026-11-20 | T-003b | Tech Lead Reviewer | claude-code (subagente) | 1 | APPROVED | medido: 130.739 (subagente, acumulado) | — |
 | 2026-11-20 | T-003b | QA Engineer | claude-code (`claude -p`) | 1 | Teste discriminante da regra ask OK | não medido | — |
 | 2026-11-20 | T-003b | Orchestrator | claude-code | 1 | MERGE gate: fast-forward na main | não medido | Ok do usuário |
+| 2026-11-20 | T-005 | MLOps Engineer | claude-code | 1 | Implementado | não medido | Lock em container efêmero do uv |

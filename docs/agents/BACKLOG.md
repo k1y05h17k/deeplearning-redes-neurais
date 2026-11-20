@@ -14,13 +14,13 @@ Status conforme `execution-contracts.md` §1. Detalhes de cada tarefa em `tasks/
 | T-003a | Endurecimento de permissões (achados MEDIUM/LOW do Security na T-003) | DONE | S | BAIXO |
 | T-003b | Fechar lacunas LOW de permissão (ADR-0002) | DONE | S | BAIXO |
 
-## Lote 2 — Ambiente reproduzível · Gate B: plano aprovado; execução **não autorizada** (requer ordem explícita)
+## Lote 2 — Ambiente reproduzível · Gate B: aprovado; execução autorizada (2026-11-20; T-005 com container efêmero do uv)
 
 | ID | Título | Status | Cx | Risco |
 |---|---|---|---|---|
-| T-005 | `pyproject.toml` + `uv.lock` (lock gerado no container) | TODO | M | MÉDIO |
-| T-006 | `Dockerfile.cpu`, `compose.yaml` (perfil `cpu`), `.dockerignore`, `Makefile` | TODO | M | MÉDIO |
-| T-007 | Spike ROCm: `Dockerfile.rocm`, perfil `rocm`, `scripts/gpu_check.py`, ADR-0003 | TODO | L | MÉDIO |
+| T-005 | `pyproject.toml` + `uv.lock` (lock gerado no container) | IN_REVIEW | M | MÉDIO |
+| T-006 | `Dockerfile.cpu`, `compose.yaml` (perfil `cpu`), `.dockerignore`, `Makefile` | READY | M | MÉDIO |
+| T-007 | Spike ROCm: `Dockerfile.rocm`, perfil `rocm`, `scripts/gpu_check.py`, ADR-0003 | READY | L | MÉDIO |
 
 ## Lote 3 — Catálogo ENG-* e núcleo · Gate B: plano aprovado; execução **não autorizada** (requer ordem explícita)
 

@@ -1,0 +1,63 @@
+[project]
+name = "deeplearning-redes-neurais"
+version = "0.1.0"
+description = "Agent-driven engineering framework for a future ML/DL project (LEVEL 1)."
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "pydantic>=2,<3",
+    "pyyaml>=6,<7",
+    # Same version as the ROCm image (ADR-0001). In the `rocm` profile torch comes from the
+    # image and is excluded with `uv sync --no-install-package torch`.
+    "torch==2.15.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy",
+    "pip-audit",
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "types-pyyaml",
+]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+# --- uv -----------------------------------------------------------------------
+[tool.uv]
+required-version = ">=0.13,<0.14"
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+# --- Quality tools ------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # assert is the pytest idiom
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "-ra"]
+markers = [
+    "gpu: requires a ROCm GPU (excluded from CI)",
+    "slow: long-running test (excluded from CI)",
+]
