@@ -8,10 +8,10 @@
 |---|---|
 | Fase | 4 — Implementação incremental |
 | Lote | 3 — Catálogo ENG-* e núcleo |
-| Tarefa atual | T-008 `AWAITING_MERGE` |
-| Branch de trabalho | `task/T-008-eng-standards-catalog` |
-| Último gate concluído | AUTO da T-008 (`make check`, saída 0, 2026-11-20) |
-| Próximo gate | AUTO da T-009; MERGE ao fim do Lote 3 (humano) |
+| Tarefa atual | T-009 `AWAITING_MERGE` |
+| Branch de trabalho | `task/T-009-python-core` |
+| Último gate concluído | AUTO da T-009 (`make check`, saída 0, 2026-11-20) |
+| Próximo gate | AUTO da T-010; MERGE ao fim do Lote 3 (humano) |
 
 ## Gates
 
@@ -52,4 +52,4 @@ nenhum
 
 ## Próxima ação
 
-Implementar a T-009 sobre a T-008 revisada. Em seguida, executar a T-010 e apresentar o Lote 3 para o gate de merge.
+Implementar e validar a T-010 sobre a T-009 revisada.

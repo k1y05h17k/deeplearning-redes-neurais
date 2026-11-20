@@ -42,3 +42,6 @@ Tokens: `medido: N` · `estimado: ~N` · `não medido`. Nunca inventar valores (
 | 2026-11-20 | T-005..T-007 | Orchestrator | claude-code | 1 | MERGE gate: fast-forward na main (`189cd07`); desvio do pip-audit aceito | não medido | Ok do usuário |
 | 2026-11-20 | T-008 | Documentation Engineer + Software Architect | claude-code | 1 | Catálogo ENG-* implementado; `make check` e `make ci` verdes | não medido | — |
 | 2026-11-20 | T-008 | Tech Lead Reviewer | codex | 1 | APPROVED; make check EXIT=0 em `25d4e6a` | não medido | Revisão cruzada |
+| 2026-11-20 | T-009 | Python Developer + QA Engineer | codex | — | make check EXIT=0; 12 testes | não medido | NumPy ausente gera aviso no PyTorch |
+| 2026-11-20 | T-009 | Security Reviewer | codex (subagente) | 2 | Sem achados abertos | não medido | Erros de configuração sanitizados |
+| 2026-11-20 | T-009 | Tech Lead Reviewer | codex (subagente) | 2 | APPROVED | não medido | Revisão independente |
