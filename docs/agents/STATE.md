@@ -8,10 +8,10 @@
 |---|---|
 | Fase | 4 — Implementação incremental |
 | Lote | 1 — Fundação e camada de agentes |
-| Tarefa atual | nenhuma em execução; T-002, T-003 `AWAITING_MERGE`; T-004 `IN_REVIEW` (conferência final) |
+| Tarefa atual | nenhuma em execução; T-002, T-003, T-004 `AWAITING_MERGE` (Tech Lead APPROVED) |
 | Branch de trabalho | `task/T-004-state-and-adrs` (empilhada sobre T-003 → T-002 → `main`) |
 | Último gate concluído | Gate B (2026-11-20) |
-| Próximo gate | Conferência final T-004 (Tech Lead) → MERGE do Lote 1 (humano) |
+| Próximo gate | MERGE do Lote 1 (humano) |
 
 ## Gates
 
@@ -31,11 +31,11 @@ Lotes 2, 3 e 4 estão `TODO` e exigem ordem explícita antes de iniciar.
 
 ## Pendências
 
-1. Tech Lead: conferir o handoff de QA da rodada 2 da T-004 (tentativa 2 de 2).
-2. **Decisão do usuário**: achados MEDIUM do Security Reviewer na T-003 (permissões em
-   `.claude/settings.json` e Bash dos subagentes revisores) — ver `tasks/T-003.md`.
-3. Merge gate do Lote 1 (fast-forward T-002 → T-003 → T-004 na `main`) — requer ok do usuário.
-4. Verificação manual pelo usuário: `$next` no Codex (T-003, critério 5).
+1. **Decisão do usuário**: achados MEDIUM do Security Reviewer na T-003 (permissões em
+   `.claude/settings.json` e Bash dos subagentes revisores) — ver `tasks/T-003.md`. Deve ser
+   registrada antes da T-005.
+2. Merge gate do Lote 1 (fast-forward T-002 → T-003 → T-004 na `main`) — requer ok do usuário.
+3. Verificação manual pelo usuário: `$next` no Codex (T-003, critério 5).
 
 ## Bloqueadores
 
@@ -43,5 +43,5 @@ nenhum
 
 ## Próxima ação
 
-Rodar a revisão do Tech Lead (rodada 2) e apresentar ao usuário: veredicto, decisão sobre os
-achados de segurança e pedido de ok para o merge do Lote 1.
+Aguardar do usuário: (a) ok para o merge fast-forward do Lote 1; (b) decisão sobre os
+achados MEDIUM de segurança. Depois, aguardar ordem explícita para iniciar o Lote 2.

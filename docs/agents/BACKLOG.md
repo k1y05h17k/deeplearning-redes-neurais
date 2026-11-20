@@ -10,7 +10,7 @@ Status conforme `execution-contracts.md` §1. Detalhes de cada tarefa em `tasks/
 | T-001 | Repositório e esqueleto | DONE | S | BAIXO |
 | T-002 | Camada canônica de agentes | AWAITING_MERGE | M | BAIXO |
 | T-003 | Adaptadores Claude Code / Codex | AWAITING_MERGE | M | BAIXO |
-| T-004 | Estado, contratos e ADRs | IN_REVIEW | S | BAIXO |
+| T-004 | Estado, contratos e ADRs | AWAITING_MERGE | S | BAIXO |
 
 ## Lote 2 — Ambiente reproduzível · Gate B: plano aprovado; execução **não autorizada** (requer ordem explícita)
 
