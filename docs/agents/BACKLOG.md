@@ -28,7 +28,7 @@ Status conforme `execution-contracts.md` §1. Detalhes de cada tarefa em `tasks/
 |---|---|---|---|---|
 | T-008 | Catálogo `docs/engineering-standards/` (índice + domínios ativos) | AWAITING_MERGE | L | BAIXO |
 | T-009 | `config`, `seeding`, `logging`, `device` + `tests/unit` | AWAITING_MERGE | M | BAIXO |
-| T-010 | `runs.py` (runs imutáveis) + manifesto de dados + testes | READY | M | BAIXO |
+| T-010 | `runs.py` (runs imutáveis) + manifesto de dados + testes | AWAITING_MERGE | M | BAIXO |
 
 ## Lote 4 — Validação do framework · Gate B: plano aprovado; execução **não autorizada** (requer ordem explícita)
 

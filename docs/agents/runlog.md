@@ -45,3 +45,6 @@ Tokens: `medido: N` · `estimado: ~N` · `não medido`. Nunca inventar valores (
 | 2026-11-20 | T-009 | Python Developer + QA Engineer | codex | — | make check EXIT=0; 12 testes | não medido | NumPy ausente gera aviso no PyTorch |
 | 2026-11-20 | T-009 | Security Reviewer | codex (subagente) | 2 | Sem achados abertos | não medido | Erros de configuração sanitizados |
 | 2026-11-20 | T-009 | Tech Lead Reviewer | codex (subagente) | 2 | APPROVED | não medido | Revisão independente |
+| 2026-11-20 | T-010 | Python Developer + QA Engineer | codex | — | make check EXIT=0; 24 testes | não medido | CLI verificada com fixture temporário |
+| 2026-11-20 | T-010 | Security Reviewer | codex (subagente) | 2 | Sem achados abertos | não medido | Publicação exclusiva, validação de caminhos |
+| 2026-11-20 | T-010 | Tech Lead Reviewer | codex (subagente) | 2 | APPROVED | não medido | Revisão independente |

@@ -70,3 +70,11 @@ audit-rocm: ## Known-vulnerability check of the ROCm environment (needs network)
 		sed -E "s/\+[a-z0-9.]+//" /tmp/req.raw > /tmp/requirements.txt; \
 		test -s /tmp/requirements.txt || { echo "audit-rocm: empty package list" >&2; exit 1; }; \
 		pip-audit --disable-pip --no-deps -r /tmp/requirements.txt'
+
+.PHONY: data-manifest data-verify
+
+data-manifest: ## Create the local raw data manifest once
+	$(RUN_CPU) python -m deeplearning_redes_neurais.data_manifest create data/raw data/raw-manifest.json
+
+data-verify: ## Verify raw data against the local manifest
+	$(RUN_CPU) python -m deeplearning_redes_neurais.data_manifest verify data/raw data/raw-manifest.json

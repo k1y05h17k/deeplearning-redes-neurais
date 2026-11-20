@@ -39,5 +39,5 @@ apenas a forma atual do sistema.
 | Estado, contratos e ADRs | Implementado (T-004) |
 | Ambiente Docker | Implementado (T-005 deps, T-006 perfil `cpu`, T-007 perfil `rocm` validado) |
 | Catálogo ENG-* | Implementado na T-008 (aguardando merge); débito técnico em `tech-debt.md` |
-| Núcleo da biblioteca | Planejado (T-009, T-010) |
+| Núcleo da biblioteca | Implementado (T-009, T-010) |
 | Validação do framework | Planejado (Lote 4) |

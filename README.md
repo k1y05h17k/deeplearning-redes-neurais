@@ -39,3 +39,15 @@ Detalhes dos perfis e alvos: [`docker/README.md`](docker/README.md).
 ## Retomar o trabalho
 
 Abra o Claude Code ou o Codex na raiz do repositório e execute `/next` (Claude Code) ou `$next` (Codex).
+
+## Rastreabilidade local
+
+Gere o inventário SHA-256 de `data/raw` com `make data-manifest` e confira os dados com
+`make data-verify`. O manifesto fica em `data/raw-manifest.json`, fora do Git. A criação falha
+se o manifesto já existir. Use diretórios locais sob seu controle e mantenha `data/raw`
+estável durante criação e verificação. Guarde o manifesto junto à versão correspondente dos dados.
+
+Use `RunMetadata` e `record_run` no módulo `runs` para salvar a configuração resolvida sem
+credenciais, o commit e o estado do código, os hashes dos dados, a seed, o dispositivo, o
+tempo e as métricas de cada execução. O chamador fornece esses dados de procedência. Por
+exemplo, use `experiments` como diretório de saída e um ID único por execução.

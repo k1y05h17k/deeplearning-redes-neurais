@@ -8,10 +8,10 @@
 |---|---|
 | Fase | 4 — Implementação incremental |
 | Lote | 3 — Catálogo ENG-* e núcleo |
-| Tarefa atual | T-009 `AWAITING_MERGE` |
-| Branch de trabalho | `task/T-009-python-core` |
-| Último gate concluído | AUTO da T-009 (`make check`, saída 0, 2026-11-20) |
-| Próximo gate | AUTO da T-010; MERGE ao fim do Lote 3 (humano) |
+| Tarefa atual | T-010 `AWAITING_MERGE` |
+| Branch de trabalho | `task/T-010-run-traceability` |
+| Último gate concluído | AUTO da T-010 (`make check`, saída 0, 2026-11-20) |
+| Próximo gate | MERGE do Lote 3 (humano) |
 
 ## Gates
 
@@ -52,4 +52,4 @@ nenhum
 
 ## Próxima ação
 
-Implementar e validar a T-010 sobre a T-009 revisada.
+Aguardar aprovação explícita para fast-forward do Lote 3 na `main` (T-008 → T-009 → T-010). A execução do Lote 4 requer autorização própria.
