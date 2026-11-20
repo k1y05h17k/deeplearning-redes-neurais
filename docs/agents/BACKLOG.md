@@ -35,7 +35,7 @@ Status conforme `execution-contracts.md` §1. Detalhes de cada tarefa em `tasks/
 | ID | Título | Status | Cx | Risco |
 |---|---|---|---|---|
 | T-011 | `tests/ml` com modelo sintético mínimo; marcadores `gpu`/`slow` | AWAITING_MERGE | M | BAIXO |
-| T-012 | `agent-evaluation.md`: métricas e 6 cenários controlados | READY | M | BAIXO |
+| T-012 | `agent-evaluation.md`: métricas e 6 cenários controlados | AWAITING_MERGE | M | BAIXO |
 | T-013 | Demonstração ponta a ponta com dados sintéticos + retomada via `/next` | READY | M | MÉDIO |
 
 Dependências: Lote 1 → 2 → 3 → 4. Falha da T-007 não bloqueia T-008+ (segue perfil `cpu`).

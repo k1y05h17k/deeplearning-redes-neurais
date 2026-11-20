@@ -8,10 +8,10 @@
 |---|---|
 | Fase | 5 — Validação do framework |
 | Lote | 4 — Validação do framework |
-| Tarefa atual | T-011 `AWAITING_MERGE` |
-| Branch de trabalho | `task/T-011-synthetic-model` |
-| Último gate concluído | AUTO da T-011 (make check, saída 0) |
-| Próximo gate | AUTO da T-012 |
+| Tarefa atual | T-012 `AWAITING_MERGE` |
+| Branch de trabalho | `task/T-012-agent-evaluation` |
+| Último gate concluído | AUTO da T-012 (make check, saída 0) |
+| Próximo gate | AUTO da T-013 |
 
 ## Gates
 
@@ -54,4 +54,4 @@ nenhum
 
 ## Próxima ação
 
-Executar a T-012 e a T-013 antes do gate de merge do Lote 4.
+Executar a demonstração ponta a ponta e validar a retomada na T-013.
