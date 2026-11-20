@@ -19,11 +19,17 @@ Ambiente canônico do projeto (ADR-0001). Nada é instalado no host além do Doc
 
 ## Execução (`compose.yaml`)
 
-- O repositório é montado em `/work`. Código, configs, testes, `data/` e `experiments/` ficam
-  nos diretórios do repositório; o ambiente virtual fica na imagem.
+- O repositório é montado em `/work` **somente leitura**; só `src/`, `tests/`, `data/`,
+  `experiments/` e `artifacts/` são graváveis. Assim, código executado no container não consegue
+  reescrever o que o host executa (`.git/hooks`, `Makefile`, `compose.yaml`, `docker/`,
+  `.claude/`, `.agents/`). O ambiente virtual fica na imagem; caches de ferramentas em `/tmp`.
+- Rede: o serviço `dev` roda com `network_mode: none` (lint, typecheck, testes, shell); o
+  serviço `dev-net` tem rede e é usado só por `make audit`. O gitleaks roda com `--network none`.
 - `cap_drop: ALL`, `no-new-privileges`, sem `privileged`, sem portas, sem healthcheck (não há
   serviço persistente: containers são efêmeros, `run --rm`).
 - Limites configuráveis via `.env` (`DEV_CPUS`, `DEV_MEM_LIMIT`, `DEV_SHM_SIZE`).
+- O build não compila sdists de dependências (`--no-build`): só wheels do lock.
+- Residual: `.env`, se existir, é legível dentro do container (mitigado pela ausência de rede).
 
 ## Gates (`Makefile`)
 

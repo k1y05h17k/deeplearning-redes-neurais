@@ -2,23 +2,51 @@
 # No persistent services: containers are run on demand with `docker compose run --rm`.
 name: deeplearning-redes-neurais
 
+# --- Shared settings (docker/README.md) -----------------------------------------
+x-hardening: &hardening
+  cpus: ${DEV_CPUS:-12}
+  mem_limit: ${DEV_MEM_LIMIT:-24g}
+  shm_size: ${DEV_SHM_SIZE:-8g}
+  cap_drop: ["ALL"]
+  security_opt: ["no-new-privileges:true"]
+
+# The repository is mounted READ-ONLY so code running in the container cannot rewrite files the
+# host executes (.git/hooks, Makefile, compose.yaml, docker/, .claude/, .agents/). Only the
+# directories below are writable.
+x-mounts: &mounts
+  - ./:/work:ro
+  - ./src:/work/src
+  - ./tests:/work/tests
+  - ./data:/work/data
+  - ./experiments:/work/experiments
+  - ./artifacts:/work/artifacts
+
+# Tool caches go to the container's /tmp (the repository root is read-only).
+x-env: &env
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  RUFF_CACHE_DIR: /tmp/ruff-cache
+  MYPY_CACHE_DIR: /tmp/mypy-cache
+  PYTEST_ADDOPTS: "-p no:cacheprovider"
+  COVERAGE_FILE: /tmp/.coverage
+
+x-dev-cpu: &dev-cpu
+  <<: *hardening
+  profiles: ["cpu"]
+  build:
+    context: .
+    dockerfile: docker/Dockerfile.cpu
+    target: dev
+  image: deeplearning-redes-neurais:cpu
+  working_dir: /work
+  volumes: *mounts
+  environment: *env
+
 services:
+  # Default: no network (lint, typecheck, tests, shell).
   dev:
-    profiles: ["cpu"]
-    build:
-      context: .
-      dockerfile: docker/Dockerfile.cpu
-      target: dev
-    image: deeplearning-redes-neurais:cpu
-    working_dir: /work
-    volumes:
-      # Code, configs, tests, data and experiments live in the repository tree; the virtual
-      # environment lives in the image (/opt/venv), so nothing is installed on the host.
-      - ./:/work
-    environment:
-      LOG_LEVEL: ${LOG_LEVEL:-INFO}
-    cpus: ${DEV_CPUS:-12}
-    mem_limit: ${DEV_MEM_LIMIT:-24g}
-    shm_size: ${DEV_SHM_SIZE:-8g}
-    cap_drop: ["ALL"]
-    security_opt: ["no-new-privileges:true"]
+    <<: *dev-cpu
+    network_mode: none
+
+  # Network only for targets that need it (dependency audit).
+  dev-net:
+    <<: *dev-cpu

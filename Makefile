@@ -3,6 +3,7 @@
 
 COMPOSE  ?= docker compose
 RUN_CPU  := $(COMPOSE) --profile cpu run --rm dev
+RUN_NET  := $(COMPOSE) --profile cpu run --rm dev-net
 GITLEAKS := ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
 
 .PHONY: help build lint format typecheck test secrets audit check ci shell
@@ -26,13 +27,13 @@ test: ## Fast tests (excludes gpu and slow markers)
 	$(RUN_CPU) pytest -m "not slow and not gpu"
 
 secrets: ## Scan git history for secrets (gitleaks)
-	docker run --rm --user "$$(id -u):$$(id -g)" -v "$(CURDIR)":/repo:ro $(GITLEAKS) \
+	docker run --rm --network none --user "$$(id -u):$$(id -g)" -v "$(CURDIR)":/repo:ro $(GITLEAKS) \
 		git /repo --no-banner --redact
 
 # Local version labels (e.g. torch 2.15.0+cpu) are not on PyPI; they are stripped so the
 # public release with the same source (and the same advisories) is audited instead of skipped.
-audit: ## Known-vulnerability check of locked dependencies (pip-audit)
-	$(RUN_CPU) sh -c 'uv export --frozen --format requirements-txt --no-emit-project --no-hashes \
+audit: ## Known-vulnerability check of locked dependencies (pip-audit; needs network)
+	$(RUN_NET) sh -c 'uv export --frozen --format requirements-txt --no-emit-project --no-hashes \
 		| sed -E "s/\+[a-z0-9.]+//" > /tmp/requirements.txt \
 		&& pip-audit --disable-pip --no-deps -r /tmp/requirements.txt'
 
