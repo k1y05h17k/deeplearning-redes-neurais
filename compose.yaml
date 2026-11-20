@@ -78,10 +78,10 @@ services:
       - "${RENDER_GID:-991}"
 
   # Network, no GPU devices: only for `make audit-rocm`.
+  # No repository mount: audits the environment baked into the image.
   dev-rocm-net:
     <<: *hardening
     profiles: ["rocm"]
     image: deeplearning-redes-neurais:rocm
     working_dir: /work
-    volumes: *mounts
     environment: *env

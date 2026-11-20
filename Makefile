@@ -65,6 +65,8 @@ shell-rocm: ## Interactive shell in the ROCm container
 # not just uv.lock. Local labels (+rocm...) are stripped; packages absent from PyPI are reported
 # as skipped by pip-audit.
 audit-rocm: ## Known-vulnerability check of the ROCm environment (needs network)
-	$(RUN_ROCM_NET) sh -c 'python -m pip list --format=freeze --exclude-editable 2>/dev/null \
-		| sed -E "s/\+[a-z0-9.]+//" > /tmp/requirements.txt \
-		&& pip-audit --disable-pip --no-deps -r /tmp/requirements.txt'
+	$(RUN_ROCM_NET) sh -c 'set -e; \
+		python -m pip list --format=freeze --exclude-editable > /tmp/req.raw; \
+		sed -E "s/\+[a-z0-9.]+//" /tmp/req.raw > /tmp/requirements.txt; \
+		test -s /tmp/requirements.txt || { echo "audit-rocm: empty package list" >&2; exit 1; }; \
+		pip-audit --disable-pip --no-deps -r /tmp/requirements.txt'

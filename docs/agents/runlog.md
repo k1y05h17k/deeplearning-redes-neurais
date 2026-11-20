@@ -34,3 +34,6 @@ Tokens: `medido: N` · `estimado: ~N` · `não medido`. Nunca inventar valores (
 | 2026-11-20 | T-005 | MLOps Engineer | claude-code | 1 | Implementado | não medido | Lock em container efêmero do uv |
 | 2026-11-20 | T-006 | MLOps Engineer | claude-code | 2 | Implementado; `make ci` verde | não medido | Tentativa 1: torch pulado pelo pip-audit |
 | 2026-11-20 | T-007 | ML Architect + MLOps | claude-code | 1 | Spike ROCm OK (gpu-check ok: true) | não medido | Imagem base 39,6 GB |
+| 2026-11-20 | T-005..T-007 | Security Reviewer | claude-code (subagente) | 2 | T-005/T-007 DONE; T-006 HIGH resolvido; 1 MEDIUM novo (audit sem fail-closed) | medido: 87.899 (subagente, acumulado) | — |
+| 2026-11-20 | T-005..T-007 | Tech Lead Reviewer | claude-code (subagente) | 2 | APPROVED ×3 | medido: 181.054 (subagente, acumulado) | — |
+| 2026-11-20 | T-006, T-007 | MLOps Engineer | claude-code | 3 / 2 | Audit fail-closed; serviços com rede sem repo | não medido | Última tentativa permitida |
