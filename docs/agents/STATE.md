@@ -8,7 +8,7 @@
 |---|---|
 | Fase | 4 — Implementação incremental |
 | Lote | 3 — Catálogo ENG-* e núcleo |
-| Tarefa atual | T-008 `IN_PROGRESS` |
+| Tarefa atual | T-008 `IN_REVIEW` |
 | Branch de trabalho | `task/T-008-eng-standards-catalog` |
 | Último gate concluído | MERGE do Lote 2 (2026-11-20) |
 | Próximo gate | AUTO (`make check`) da T-008; depois MERGE do Lote 3 (humano) |
