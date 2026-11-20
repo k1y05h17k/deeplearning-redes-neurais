@@ -21,7 +21,15 @@
       "Bash(rm -fr *)",
       "Bash(docker run --privileged *)",
       "Bash(docker * --privileged *)",
-      "Bash(docker system prune *)"
+      "Bash(docker system prune *)",
+      "Read(/**/.env.production)",
+      "Read(/**/.env.development)",
+      "Read(/**/*.p12)",
+      "Read(/**/credentials*.json)",
+      "Edit(/**/.env.production)",
+      "Edit(/**/.env.development)",
+      "Bash(git -c * push *)",
+      "Bash(git --no-pager push *)"
     ],
     "ask": [
       "Bash(rm *)",
@@ -42,7 +50,15 @@
       "Bash(python3 -m pip install *)",
       "Bash(uv pip install *)",
       "Bash(curl *)",
-      "Bash(wget *)"
+      "Bash(wget *)",
+      "Bash(python -m pip install *)",
+      "Bash(uv add *)",
+      "Bash(uv sync *)",
+      "Bash(conda install *)",
+      "Bash(git checkout .)",
+      "Bash(git checkout HEAD -- *)",
+      "Bash(git stash drop *)",
+      "Bash(git stash clear *)"
     ]
   }
 }
