@@ -27,3 +27,6 @@ Tokens: `medido: N` · `estimado: ~N` · `não medido`. Nunca inventar valores (
 | 2026-11-20 | T-003a | Tech Lead Reviewer | claude-code (subagente) | 2 | APPROVED | medido: 124.401 (subagente, acumulado desde o Lote 1) | Integridade OK antes/depois |
 | 2026-11-20 | T-003a | Orchestrator | claude-code | 1 | MERGE gate: fast-forward na main | não medido | Ok do usuário |
 | 2026-11-20 | T-003b | MLOps Engineer | claude-code | 1 | Implementado | não medido | 1 verificação inconclusiva registrada |
+| 2026-11-20 | T-003b | Security Reviewer | claude-code (subagente) | 1 | 0 BLOCKER/HIGH/MEDIUM; 1 LOW opcional | medido: 53.193 (subagente, acumulado) | — |
+| 2026-11-20 | T-003b | Tech Lead Reviewer | claude-code (subagente) | 1 | APPROVED | medido: 130.739 (subagente, acumulado) | — |
+| 2026-11-20 | T-003b | QA Engineer | claude-code (`claude -p`) | 1 | Teste discriminante da regra ask OK | não medido | — |

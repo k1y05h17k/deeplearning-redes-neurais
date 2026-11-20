@@ -8,10 +8,10 @@
 |---|---|
 | Fase | 4 — Implementação incremental |
 | Lote | 1 — Fundação e camada de agentes |
-| Tarefa atual | T-003b — Lacunas LOW de permissão (`IN_REVIEW`) |
+| Tarefa atual | T-003b — Lacunas LOW de permissão (`AWAITING_MERGE`, Tech Lead APPROVED) |
 | Branch de trabalho | `task/T-003b-permission-gaps` (base `main`) |
 | Último gate concluído | MERGE da T-003a (2026-11-20) |
-| Próximo gate | Revisões da T-003b → MERGE da T-003b (humano) |
+| Próximo gate | MERGE da T-003b (humano) |
 
 ## Gates
 
@@ -35,8 +35,10 @@ Lotes 2, 3 e 4 estão `TODO` e exigem ordem explícita antes de iniciar.
 
 ## Pendências
 
-1. Implementar e revisar a T-003b.
-2. Verificação manual pelo usuário: `$next` no Codex (T-003, critério 5).
+1. Merge gate da T-003b (fast-forward na `main`) — requer ok do usuário.
+2. Decisão opcional do usuário: LOW residual da T-003b (`git checkout <ref> -- f`, `-f`,
+   `git switch --discard-changes`, `.env.test`/`.env.staging`).
+3. Verificação manual pelo usuário: `$next` no Codex (T-003, critério 5).
 
 ## Bloqueadores
 
@@ -44,5 +46,5 @@ nenhum
 
 ## Próxima ação
 
-Implementar a T-003b, rodar Security e Tech Lead e pedir ok do merge. Depois, aguardar
-ordem explícita para iniciar o Lote 2.
+Aguardar ok do usuário para o merge da T-003b. Depois, aguardar ordem explícita para iniciar
+o Lote 2.
