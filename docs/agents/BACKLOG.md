@@ -11,7 +11,7 @@ Status conforme `execution-contracts.md` §1. Detalhes de cada tarefa em `tasks/
 | T-002 | Camada canônica de agentes | DONE | M | BAIXO |
 | T-003 | Adaptadores Claude Code / Codex | DONE | M | BAIXO |
 | T-004 | Estado, contratos e ADRs | DONE | S | BAIXO |
-| T-003a | Endurecimento de permissões (achados MEDIUM/LOW do Security na T-003) | IN_REVIEW | S | BAIXO |
+| T-003a | Endurecimento de permissões (achados MEDIUM/LOW do Security na T-003) | AWAITING_MERGE | S | BAIXO |
 
 ## Lote 2 — Ambiente reproduzível · Gate B: plano aprovado; execução **não autorizada** (requer ordem explícita)
 

@@ -8,10 +8,10 @@
 |---|---|
 | Fase | 4 — Implementação incremental |
 | Lote | 1 — Fundação e camada de agentes |
-| Tarefa atual | T-003a — Endurecimento de permissões (`IN_REVIEW`) |
+| Tarefa atual | T-003a — Endurecimento de permissões (`AWAITING_MERGE`, Tech Lead APPROVED) |
 | Branch de trabalho | `task/T-003a-permission-hardening` (base `main`) |
 | Último gate concluído | MERGE do Lote 1 (2026-11-20) |
-| Próximo gate | Revisões da T-003a (Security, Tech Lead) → MERGE da T-003a (humano) |
+| Próximo gate | MERGE da T-003a (humano) |
 
 ## Gates
 
@@ -33,7 +33,7 @@ Lotes 2, 3 e 4 estão `TODO` e exigem ordem explícita antes de iniciar.
 
 ## Pendências
 
-1. Concluir a revisão da T-003a (conferência final do Tech Lead; tentativa 2 de 2).
+1. Merge gate da T-003a (fast-forward na `main`) — requer ok do usuário.
 2. **Decisão do usuário**: lacunas LOW de permissão listadas no ADR-0002 (variantes de `.env`,
    `*.p12`, `credentials*.json`, `git -c … push`, `python -m pip`, `uv add/sync`, `conda`,
    `git checkout .`, `git stash drop/clear`) — aplicar numa tarefa ou aceitar como residual.
@@ -45,5 +45,5 @@ nenhum
 
 ## Próxima ação
 
-Implementar a T-003a na branch `task/T-003a-permission-hardening`, rodar Security e Tech Lead,
-e pedir ok do usuário para o merge. Depois, aguardar ordem explícita para iniciar o Lote 2.
+Aguardar do usuário: (a) ok para o merge da T-003a; (b) decisão sobre as lacunas LOW
+(ADR-0002). Depois, aguardar ordem explícita para iniciar o Lote 2.

@@ -24,3 +24,4 @@ Tokens: `medido: N` · `estimado: ~N` · `não medido`. Nunca inventar valores (
 | 2026-11-20 | T-003a | Security Reviewer | claude-code (subagente) | 1 | 0 BLOCKER/HIGH; 1 MEDIUM novo; 3 LOW | medido: 48.849 (subagente, acumulado T-003 + T-003a) | — |
 | 2026-11-20 | T-003a | Tech Lead Reviewer | claude-code (subagente) | 1 | CHANGES_REQUESTED | medido: 119.147 (subagente, acumulado desde o Lote 1) | — |
 | 2026-11-20 | T-003a | QA Engineer | claude-code (`claude -p`) | 1 | Critério 6 OK (3 DENIED, controle ALLOWED) | não medido | Tentativa 2 de 2 |
+| 2026-11-20 | T-003a | Tech Lead Reviewer | claude-code (subagente) | 2 | APPROVED | medido: 124.401 (subagente, acumulado desde o Lote 1) | Integridade OK antes/depois |
