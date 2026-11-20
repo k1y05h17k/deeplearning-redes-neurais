@@ -8,7 +8,7 @@
 |---|---|
 | Fase | 4 — Implementação incremental |
 | Lote | 1 — Fundação e camada de agentes |
-| Tarefa atual | T-003b — Lacunas LOW de permissão (`IN_PROGRESS`) |
+| Tarefa atual | T-003b — Lacunas LOW de permissão (`IN_REVIEW`) |
 | Branch de trabalho | `task/T-003b-permission-gaps` (base `main`) |
 | Último gate concluído | MERGE da T-003a (2026-11-20) |
 | Próximo gate | Revisões da T-003b → MERGE da T-003b (humano) |
