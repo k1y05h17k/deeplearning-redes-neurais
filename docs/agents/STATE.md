@@ -8,10 +8,10 @@
 |---|---|
 | Fase | 4 — Implementação incremental |
 | Lote | 2 — Ambiente reproduzível |
-| Tarefa atual | T-005, T-006, T-007 em `AWAITING_MERGE` (Security e Tech Lead aprovaram) |
-| Branch de trabalho | `task/T-007-rocm-spike` (empilhada sobre T-006 → T-005 → `main`) |
-| Último gate concluído | MERGE da T-003b (2026-11-20) |
-| Próximo gate | MERGE do Lote 2 (humano) |
+| Tarefa atual | nenhuma (Lote 2 concluído: T-005, T-006, T-007 `DONE`) |
+| Branch de trabalho | `main` |
+| Último gate concluído | MERGE do Lote 2 (2026-11-20) |
+| Próximo gate | Ordem explícita para iniciar o Lote 3 (humano) |
 
 ## Gates
 
@@ -27,23 +27,24 @@
 | Risco aceito | 2026-11-20 | LOW residual da T-003b registrado no ADR-0002 | Usuário: "aceitar" |
 | MERGE T-003b | 2026-11-20 | Fast-forward da T-003b na `main` | Usuário: "sim" |
 | Execução Lote 2 | 2026-11-20 | Iniciar o Lote 2; T-005 gera o lock em container efêmero do uv (opção a) | Usuário: "sim, opção a" |
+| MERGE Lote 2 | 2026-11-20 | Fast-forward T-005 → T-006 → T-007 na `main` (`189cd07`) | Usuário: "ok" |
+| Desvio aceito | 2026-11-20 | `make audit` falha com qualquer vulnerabilidade conhecida (o plano do Gate B dizia só HIGH/CRITICAL) | Usuário: "ok" |
 
 Exceção registrada: T-001 foi commitada direto na `main` (bootstrap do repositório), aprovada
 pelo Tech Lead. Commits de STATE UPDATE após merge gate seguem `pipeline.md` §1.
 
 ## Última decisão aprovada
 
-Lacunas LOW aplicadas (T-003b); LOW residual aceito como risco (ADR-0002).
-Lotes 2, 3 e 4 estão `TODO` e exigem ordem explícita antes de iniciar.
+Merge do Lote 2 e desvio do pip-audit (falha com qualquer vulnerabilidade; exceções só com
+`--ignore-vuln <ID>` justificado na tarefa). Lotes 3 e 4 estão `TODO` e exigem ordem explícita.
 
 ## Pendências
 
-1. Merge gate do Lote 2 (fast-forward T-005 → T-006 → T-007 na `main`) — requer ok do usuário.
-2. **Ciência do usuário (desvio do plano do Gate B):** `make audit` falha com **qualquer**
-   vulnerabilidade conhecida (o plano dizia só HIGH/CRITICAL; o serviço não informa severidade).
-3. Residuais aceitos no LEVEL 1: 83 pacotes AMD fora do PyPI e pacotes dpkg da imagem ROCm sem
+1. Residuais aceitos no LEVEL 1: 83 pacotes AMD fora do PyPI e pacotes dpkg da imagem ROCm sem
    auditoria (ADR-0003); `uv_build` fora do lock; `.env` legível no serviço `dev` (sem rede).
-4. Verificação manual pelo usuário: `$next` no Codex (T-003, critério 5).
+2. Verificação manual pelo usuário: `$next` no Codex (T-003, critério 5).
+3. Opcionais não aplicados: `scripts/` no mypy; fixar `uv_build` exato; hash do conteúdo de
+   `.git/hooks` na verificação de integridade; remover branches `task/*` já mescladas.
 
 ## Bloqueadores
 
@@ -51,5 +52,4 @@ nenhum
 
 ## Próxima ação
 
-Aguardar ok do usuário para o merge do Lote 2. Depois, aguardar ordem explícita para o Lote 3
-(T-008 catálogo ENG-*, T-009 núcleo, T-010 runs imutáveis).
+Aguardar ordem explícita para o Lote 3 (T-008 catálogo ENG-*, T-009 núcleo, T-010 runs imutáveis).

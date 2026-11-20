@@ -14,13 +14,13 @@ Status conforme `execution-contracts.md` §1. Detalhes de cada tarefa em `tasks/
 | T-003a | Endurecimento de permissões (achados MEDIUM/LOW do Security na T-003) | DONE | S | BAIXO |
 | T-003b | Fechar lacunas LOW de permissão (ADR-0002) | DONE | S | BAIXO |
 
-## Lote 2 — Ambiente reproduzível · Gate B: aprovado; execução autorizada (2026-11-20; T-005 com container efêmero do uv)
+## Lote 2 — Ambiente reproduzível · Gate B: aprovado; execução autorizada (2026-11-20; T-005 com container efêmero do uv) · merge: 2026-11-20
 
 | ID | Título | Status | Cx | Risco |
 |---|---|---|---|---|
-| T-005 | `pyproject.toml` + `uv.lock` (lock gerado no container) | AWAITING_MERGE | M | MÉDIO |
-| T-006 | `Dockerfile.cpu`, `compose.yaml` (perfil `cpu`), `.dockerignore`, `Makefile` | AWAITING_MERGE | M | MÉDIO |
-| T-007 | Spike ROCm: `Dockerfile.rocm`, perfil `rocm`, `scripts/gpu_check.py`, ADR-0003 | AWAITING_MERGE | L | MÉDIO |
+| T-005 | `pyproject.toml` + `uv.lock` (lock gerado no container) | DONE | M | MÉDIO |
+| T-006 | `Dockerfile.cpu`, `compose.yaml` (perfil `cpu`), `.dockerignore`, `Makefile` | DONE | M | MÉDIO |
+| T-007 | Spike ROCm: `Dockerfile.rocm`, perfil `rocm`, `scripts/gpu_check.py`, ADR-0003 | DONE | L | MÉDIO |
 
 ## Lote 3 — Catálogo ENG-* e núcleo · Gate B: plano aprovado; execução **não autorizada** (requer ordem explícita)
 
