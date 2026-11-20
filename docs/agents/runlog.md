@@ -48,3 +48,4 @@ Tokens: `medido: N` · `estimado: ~N` · `não medido`. Nunca inventar valores (
 | 2026-11-20 | T-010 | Python Developer + QA Engineer | codex | — | make check EXIT=0; 24 testes | não medido | CLI verificada com fixture temporário |
 | 2026-11-20 | T-010 | Security Reviewer | codex (subagente) | 2 | Sem achados abertos | não medido | Publicação exclusiva, validação de caminhos |
 | 2026-11-20 | T-010 | Tech Lead Reviewer | codex (subagente) | 2 | APPROVED | não medido | Revisão independente |
+| 2026-11-20 | T-008..T-010 | Orchestrator | codex | 1 | MERGE gate: fast-forward na main (`0b48ce1`) | não medido | Ok do usuário; make check pré-merge passou no commit final (24 testes) |
