@@ -1,4 +1,4 @@
-# Profiles: `cpu` (default for development and CI). The `rocm` profile is added by T-007.
+# Profiles: `cpu` (default for development and CI) and `rocm` (optional AMD GPU, ADR-0003).
 # No persistent services: containers are run on demand with `docker compose run --rm`.
 name: deeplearning-redes-neurais
 
@@ -54,3 +54,25 @@ services:
     volumes:
       - ./pyproject.toml:/work/pyproject.toml:ro
       - ./uv.lock:/work/uv.lock:ro
+
+  dev-rocm:
+    <<: *hardening
+    profiles: ["rocm"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.rocm
+      target: dev
+    image: deeplearning-redes-neurais:rocm
+    working_dir: /work
+    volumes: *mounts
+    environment: *env
+    network_mode: none
+    # Minimal GPU access (ADR-0003): compute device + one render node, via the host `render`
+    # group. No privileged, no ipc: host, no seccomp=unconfined, no extra capabilities.
+    # renderD128 is the first render node; on hosts with more than one GPU, check
+    # /dev/dri/by-path and adjust.
+    devices:
+      - /dev/kfd
+      - /dev/dri/renderD128
+    group_add:
+      - "${RENDER_GID:-991}"

@@ -8,8 +8,8 @@
 |---|---|
 | Fase | 4 — Implementação incremental |
 | Lote | 2 — Ambiente reproduzível |
-| Tarefa atual | T-005, T-006 em `IN_REVIEW`; próxima: T-007 (spike ROCm) |
-| Branch de trabalho | `task/T-006-cpu-profile` (empilhada sobre T-005 → `main`) |
+| Tarefa atual | T-005, T-006, T-007 em `IN_REVIEW` (Lote 2 implementado) |
+| Branch de trabalho | `task/T-007-rocm-spike` (empilhada sobre T-006 → T-005 → `main`) |
 | Último gate concluído | MERGE da T-003b (2026-11-20) |
 | Próximo gate | Revisões do Lote 2 → MERGE (humano) |
 
@@ -46,5 +46,5 @@ nenhum
 
 ## Próxima ação
 
-T-005 e T-006 implementadas; seguir para T-007 (spike ROCm), empilhada sobre T-006.
-Revisões do lote e merge gate ao final.
+Lote 2 implementado. Rodar Security e Tech Lead (com verificação de integridade) para T-005,
+T-006 e T-007; depois pedir ok do merge ao usuário.

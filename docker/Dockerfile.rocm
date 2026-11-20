@@ -1,0 +1,31 @@
+# syntax=docker/dockerfile:1
+# ROCm (AMD GPU) development image — optional profile. See docker/README.md and ADR-0003.
+# torch comes from the official ROCm image; the project environment is a venv with
+# --system-site-packages so it sees that torch, and `uv sync` installs everything else from
+# uv.lock except torch.
+
+ARG ROCM_IMAGE=rocm/pytorch:rocm10.2.0_ubuntu26.04_py3.14_pytorch_release_2.15.0@sha256:968ac665057dc6c7d48957ce3198dbacd156a960e27f932641498c9de786c102
+ARG UV_IMAGE=ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:da0f1f04404173d7d2fa158112e09624d5a80262efa86c89882b68389dfd44eb
+
+FROM ${UV_IMAGE} AS uv
+
+FROM ${ROCM_IMAGE} AS dev
+COPY --from=uv /usr/local/bin/uv /usr/local/bin/uv
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_PYTHON_DOWNLOADS=never \
+    UV_LINK_MODE=copy \
+    UV_NO_SYNC=1 \
+    PATH=/opt/venv/bin:$PATH \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+WORKDIR /work
+COPY pyproject.toml uv.lock README.md ./
+COPY src ./src
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv venv --system-site-packages --python /usr/bin/python3 /opt/venv \
+    && uv sync --frozen --group dev --no-install-package torch \
+    && chown -R 1000:1000 /work
+# UID 1000 already exists in the base image (user `ubuntu`); GPU access comes from the host
+# `render` GID added by compose (group_add), not from privileges.
+USER 1000:1000
+CMD ["python", "scripts/gpu_check.py"]

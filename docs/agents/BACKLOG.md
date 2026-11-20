@@ -20,7 +20,7 @@ Status conforme `execution-contracts.md` §1. Detalhes de cada tarefa em `tasks/
 |---|---|---|---|---|
 | T-005 | `pyproject.toml` + `uv.lock` (lock gerado no container) | IN_REVIEW | M | MÉDIO |
 | T-006 | `Dockerfile.cpu`, `compose.yaml` (perfil `cpu`), `.dockerignore`, `Makefile` | IN_REVIEW | M | MÉDIO |
-| T-007 | Spike ROCm: `Dockerfile.rocm`, perfil `rocm`, `scripts/gpu_check.py`, ADR-0003 | READY | L | MÉDIO |
+| T-007 | Spike ROCm: `Dockerfile.rocm`, perfil `rocm`, `scripts/gpu_check.py`, ADR-0003 | IN_REVIEW | L | MÉDIO |
 
 ## Lote 3 — Catálogo ENG-* e núcleo · Gate B: plano aprovado; execução **não autorizada** (requer ordem explícita)
 

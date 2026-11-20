@@ -7,7 +7,18 @@ Ambiente canônico do projeto (ADR-0001). Nada é instalado no host além do Doc
 | Perfil | Serviço | Imagem | Uso |
 |---|---|---|---|
 | `cpu` | `dev` | `docker/Dockerfile.cpu` → `deeplearning-redes-neurais:cpu` | Padrão: desenvolvimento, CI, fallback |
-| `rocm` | — | adicionado na T-007 (spike) | GPU AMD, opcional |
+| `rocm` | `dev-rocm` | `docker/Dockerfile.rocm` → `deeplearning-redes-neurais:rocm` | GPU AMD, opcional (ADR-0003) |
+
+## Imagem ROCm
+
+- Base oficial `rocm/pytorch` (ROCm 10.2.0, Ubuntu 26.04, Python 3.14, torch 2.15.0), fixada por
+  digest; **~40 GB**. torch vem da imagem; o resto do `uv.lock` é instalado num venv com
+  `--system-site-packages` (`--no-install-package torch`).
+- Acesso mínimo: `/dev/kfd`, `/dev/dri/renderD128` e `group_add` do GID `render` do host
+  (`RENDER_GID` no `.env`; confira com `getent group render`). Sem `privileged`, `ipc: host`,
+  `seccomp=unconfined` ou capabilities extras.
+- `make build-rocm`, `make gpu-check` (relatório JSON; exit 0 = GPU validada), `make shell-rocm`.
+  Fora de `make check`/`make ci`.
 
 ## Imagem CPU
 

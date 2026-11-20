@@ -45,3 +45,17 @@ ci: build check ## Full local CI
 
 shell: ## Interactive shell in the CPU container
 	$(RUN_CPU) bash
+
+# --- Optional ROCm profile (ADR-0003); not part of `check`/`ci` --------------------
+RUN_ROCM := $(COMPOSE) --profile rocm run --rm dev-rocm
+
+.PHONY: build-rocm gpu-check shell-rocm
+
+build-rocm: ## Build the ROCm image (~40 GB base image)
+	$(COMPOSE) --profile rocm build dev-rocm
+
+gpu-check: ## Validate PyTorch on the AMD GPU (JSON report)
+	$(RUN_ROCM) python scripts/gpu_check.py
+
+shell-rocm: ## Interactive shell in the ROCm container
+	$(RUN_ROCM) bash
