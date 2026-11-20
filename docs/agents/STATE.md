@@ -8,10 +8,10 @@
 |---|---|
 | Fase | 4 — Implementação incremental |
 | Lote | 2 — Ambiente reproduzível |
-| Tarefa atual | T-005, T-006, T-007 em `IN_REVIEW` (Lote 2 implementado) |
+| Tarefa atual | T-005, T-006, T-007 em `AWAITING_MERGE` (Security e Tech Lead aprovaram) |
 | Branch de trabalho | `task/T-007-rocm-spike` (empilhada sobre T-006 → T-005 → `main`) |
 | Último gate concluído | MERGE da T-003b (2026-11-20) |
-| Próximo gate | Revisões do Lote 2 → MERGE (humano) |
+| Próximo gate | MERGE do Lote 2 (humano) |
 
 ## Gates
 
@@ -38,7 +38,12 @@ Lotes 2, 3 e 4 estão `TODO` e exigem ordem explícita antes de iniciar.
 
 ## Pendências
 
-1. Verificação manual pelo usuário: `$next` no Codex (T-003, critério 5).
+1. Merge gate do Lote 2 (fast-forward T-005 → T-006 → T-007 na `main`) — requer ok do usuário.
+2. **Ciência do usuário (desvio do plano do Gate B):** `make audit` falha com **qualquer**
+   vulnerabilidade conhecida (o plano dizia só HIGH/CRITICAL; o serviço não informa severidade).
+3. Residuais aceitos no LEVEL 1: 83 pacotes AMD fora do PyPI e pacotes dpkg da imagem ROCm sem
+   auditoria (ADR-0003); `uv_build` fora do lock; `.env` legível no serviço `dev` (sem rede).
+4. Verificação manual pelo usuário: `$next` no Codex (T-003, critério 5).
 
 ## Bloqueadores
 
@@ -46,5 +51,5 @@ nenhum
 
 ## Próxima ação
 
-Lote 2 implementado. Rodar Security e Tech Lead (com verificação de integridade) para T-005,
-T-006 e T-007; depois pedir ok do merge ao usuário.
+Aguardar ok do usuário para o merge do Lote 2. Depois, aguardar ordem explícita para o Lote 3
+(T-008 catálogo ENG-*, T-009 núcleo, T-010 runs imutáveis).

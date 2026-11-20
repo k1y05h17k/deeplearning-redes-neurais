@@ -37,6 +37,6 @@ apenas a forma atual do sistema.
 | Camada canônica de agentes | Implementado (T-002) |
 | Adaptadores Claude Code / Codex | Implementado (T-003); endurecimento de permissões: T-003a |
 | Estado, contratos e ADRs | Implementado (T-004) |
-| Ambiente Docker | Em revisão (T-005 deps, T-006 perfil `cpu`, T-007 perfil `rocm`) |
+| Ambiente Docker | Aguardando merge (T-005 deps, T-006 perfil `cpu`, T-007 perfil `rocm` validado) |
 | Catálogo ENG-* e núcleo da biblioteca | Planejado (Lote 3) |
 | Validação do framework | Planejado (Lote 4) |
