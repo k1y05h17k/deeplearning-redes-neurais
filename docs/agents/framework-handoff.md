@@ -22,6 +22,21 @@ e das regras verificáveis.
    `docker compose --profile rocm run --rm dev-rocm pytest -m gpu tests/ml`.
 4. Com dados aprovados em `data/raw`, use `make data-manifest` e `make data-verify`.
 
+## Evidências da validação
+
+- `make ci` construiu a imagem CPU e passou com 25 testes. Ruff, mypy, Gitleaks e pip-audit
+  também passaram. O PyTorch CPU emitiu aviso de NumPy ausente.
+- O teste ROCm marcado executou na GPU e passou no perfil AMD.
+- `make demo` gravou logs JSON e um registro com seed, configuração, procedência, hash,
+  versões, dispositivo e métrica. A duração observada da demonstração foi de 0,681 s.
+- O gate negativo parou no pytest em uma cópia temporária. As seis decisões de avaliação
+  tiveram exercício de mesa documentado.
+- Em contexto Codex separado, a aplicação da skill canônica recuperou o estado com cinco
+  verificações OK e manteve o Git intacto. O L0 documentado tinha 8.518 bytes, cerca de
+  2.130 tokens estimados pela política. O orçamento real de tokens da sessão ficou sem medição.
+
+Os comandos, resultados e handoffs estão registrados na [T-013](tasks/T-013.md).
+
 ## Retomada
 
 Abra o Codex ou o Claude Code na raiz do repositório. Use a skill `$next` no Codex ou

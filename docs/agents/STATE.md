@@ -8,10 +8,10 @@
 |---|---|
 | Fase | 5 — Validação do framework |
 | Lote | 4 — Validação do framework |
-| Tarefa atual | T-013 `IN_PROGRESS` |
+| Tarefa atual | T-013 `AWAITING_MERGE` |
 | Branch de trabalho | `task/T-013-framework-demo` |
-| Último gate concluído | AUTO da T-012 (make check, saída 0) |
-| Próximo gate | AUTO da T-013 |
+| Último gate concluído | AUTO da T-013 (make ci, saída 0) |
+| Próximo gate | MERGE do Lote 4 (humano) |
 
 ## Gates
 
@@ -54,4 +54,4 @@ nenhum
 
 ## Próxima ação
 
-Executar e revisar a demonstração ponta a ponta da T-013.
+Aguardar autorização para integrar T-011 → T-012 → T-013 na main e registrar o handoff da Fase 6.

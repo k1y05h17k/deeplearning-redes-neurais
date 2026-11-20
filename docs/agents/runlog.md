@@ -53,3 +53,8 @@ Tokens: `medido: N` · `estimado: ~N` · `não medido`. Nunca inventar valores (
 | 2026-11-20 | T-011 | Tech Lead Reviewer | codex (subagente) | 1 | APPROVED | não medido | Revisão independente |
 | 2026-11-20 | T-012 | Documentation Engineer | codex | 1 | Protocolo documentado; make check EXIT=0 | não medido | 11 métricas e 6 cenários |
 | 2026-11-20 | T-012 | Tech Lead Reviewer | codex (subagente) | 1 | APPROVED | não medido | Revisão independente |
+| 2026-11-20 | T-013 | ML Engineer + MLOps Engineer + QA Engineer | codex | 1 | make ci e make demo EXIT=0; gate negativo observado | não medido | 25 testes CPU; run sintético persistido |
+| 2026-11-20 | T-013 | Orchestrator + revisor de retomada | codex (subagente em contexto novo) | 1 | next com 5 OK; 6 cenários de mesa | estimado: ~2.130 (arquivos L0); sessão não medida | Git limpo antes/depois da retomada |
+| 2026-11-20 | T-013 | Security Reviewer | codex (subagente) | 1 | Sem achados abertos | não medido | Inspeção estática |
+| 2026-11-20 | T-013 | Tech Lead Reviewer | codex (subagente) | 1 | APPROVED | não medido | Revisão independente; demo confirmada pelo executor |
+| 2026-11-20 | T-013 | Documentation Engineer | codex | 1 | Handoff consolidado | não medido | Evidências e instruções de retomada |
