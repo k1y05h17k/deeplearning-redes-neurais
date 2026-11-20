@@ -78,3 +78,10 @@ data-manifest: ## Create the local raw data manifest once
 
 data-verify: ## Verify raw data against the local manifest
 	$(RUN_CPU) python -m deeplearning_redes_neurais.data_manifest verify data/raw data/raw-manifest.json
+
+.PHONY: demo
+
+demo: ## Run the CPU demonstration and save its local run record
+	@set -e; commit=$$(git rev-parse HEAD); status=$$(git status --porcelain); \
+	set --; if test -n "$$status"; then set -- --dirty; fi; \
+	$(RUN_CPU) python scripts/validate_framework.py --commit "$$commit" "$$@"

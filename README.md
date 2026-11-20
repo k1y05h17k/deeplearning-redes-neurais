@@ -51,3 +51,13 @@ Use `RunMetadata` e `record_run` no módulo `runs` para salvar a configuração 
 credenciais, o commit e o estado do código, os hashes dos dados, a seed, o dispositivo, o
 tempo e as métricas de cada execução. O chamador fornece esses dados de procedência. Por
 exemplo, use `experiments` como diretório de saída e um ID único por execução.
+
+## Demonstração do framework
+
+Na raiz do repositório, rode `make ci` para construir a imagem CPU e executar o gate de
+qualidade. Em seguida, `make demo` roda um passo de treino com dados sintéticos em CPU.
+O log JSON indica onde encontrar `experiments/demo-*/run.json`. Cada execução usa um ID
+novo e a fixture é removida ao fim da execução.
+
+O [handoff do framework](docs/agents/framework-handoff.md) reúne os resultados da validação,
+as limitações e o procedimento de retomada.

@@ -8,8 +8,8 @@
 |---|---|
 | Fase | 5 — Validação do framework |
 | Lote | 4 — Validação do framework |
-| Tarefa atual | T-012 `AWAITING_MERGE` |
-| Branch de trabalho | `task/T-012-agent-evaluation` |
+| Tarefa atual | T-013 `IN_PROGRESS` |
+| Branch de trabalho | `task/T-013-framework-demo` |
 | Último gate concluído | AUTO da T-012 (make check, saída 0) |
 | Próximo gate | AUTO da T-013 |
 
@@ -54,4 +54,4 @@ nenhum
 
 ## Próxima ação
 
-Executar a demonstração ponta a ponta e validar a retomada na T-013.
+Executar e revisar a demonstração ponta a ponta da T-013.
