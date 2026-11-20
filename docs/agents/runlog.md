@@ -49,3 +49,5 @@ Tokens: `medido: N` · `estimado: ~N` · `não medido`. Nunca inventar valores (
 | 2026-11-20 | T-010 | Security Reviewer | codex (subagente) | 2 | Sem achados abertos | não medido | Publicação exclusiva, validação de caminhos |
 | 2026-11-20 | T-010 | Tech Lead Reviewer | codex (subagente) | 2 | APPROVED | não medido | Revisão independente |
 | 2026-11-20 | T-008..T-010 | Orchestrator | codex | 1 | MERGE gate: fast-forward na main (`0b48ce1`) | não medido | Ok do usuário; make check pré-merge passou no commit final (24 testes) |
+| 2026-11-20 | T-011 | ML Engineer + QA Engineer | codex | 1 | make check EXIT=0 (25 testes); ROCm EXIT=0 (1 teste) | não medido | Modelo e entradas sintéticos |
+| 2026-11-20 | T-011 | Tech Lead Reviewer | codex (subagente) | 1 | APPROVED | não medido | Revisão independente |

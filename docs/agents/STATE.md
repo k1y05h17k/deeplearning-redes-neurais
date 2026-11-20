@@ -6,12 +6,12 @@
 
 | Campo | Valor |
 |---|---|
-| Fase | 4 — Implementação incremental |
-| Lote | 3 — Catálogo ENG-* e núcleo (integrado) |
-| Tarefa atual | nenhuma |
-| Branch de trabalho | `main` |
-| Último gate concluído | MERGE do Lote 3 (2026-11-20) |
-| Próximo gate | Autorização de execução do Lote 4 (humano) |
+| Fase | 5 — Validação do framework |
+| Lote | 4 — Validação do framework |
+| Tarefa atual | T-011 `AWAITING_MERGE` |
+| Branch de trabalho | `task/T-011-synthetic-model` |
+| Último gate concluído | AUTO da T-011 (make check, saída 0) |
+| Próximo gate | AUTO da T-012 |
 
 ## Gates
 
@@ -31,13 +31,14 @@
 | Desvio aceito | 2026-11-20 | `make audit` falha com qualquer vulnerabilidade conhecida (o plano do Gate B dizia só HIGH/CRITICAL) | Usuário: "ok" |
 | Execução Lote 3 | 2026-11-20 | Iniciar o Lote 3 (T-008 → T-009 → T-010, branches empilhadas) | Usuário: "iniciar lote 3" |
 | MERGE Lote 3 | 2026-11-20 | Fast-forward T-008 → T-009 → T-010 na `main` (`0b48ce1`) | Usuário: "ok" |
+| Execução Lote 4 | 2026-11-20 | Iniciar T-011 → T-012 → T-013 | Usuário: "autorizado" |
 
 Exceção registrada: T-001 foi commitada direto na `main` (bootstrap do repositório), aprovada
 pelo Tech Lead. Commits de STATE UPDATE após merge gate seguem `pipeline.md` §1.
 
 ## Última decisão aprovada
 
-Merge local do Lote 3 aprovado e concluído. O Lote 4 está `TODO` e exige ordem explícita.
+Execução do Lote 4 autorizada em 2026-11-20.
 
 ## Pendências
 
@@ -53,4 +54,4 @@ nenhum
 
 ## Próxima ação
 
-Aguardar autorização explícita para iniciar o Lote 4 e executar a T-011.
+Executar a T-012 e a T-013 antes do gate de merge do Lote 4.

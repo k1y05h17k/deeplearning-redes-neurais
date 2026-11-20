@@ -30,12 +30,12 @@ Status conforme `execution-contracts.md` §1. Detalhes de cada tarefa em `tasks/
 | T-009 | `config`, `seeding`, `logging`, `device` + `tests/unit` | DONE | M | BAIXO |
 | T-010 | `runs.py` (runs imutáveis) + manifesto de dados + testes | DONE | M | BAIXO |
 
-## Lote 4 — Validação do framework · Gate B: plano aprovado; execução **não autorizada** (requer ordem explícita)
+## Lote 4 — Validação do framework · Gate B: plano aprovado; execução autorizada (2026-11-20)
 
 | ID | Título | Status | Cx | Risco |
 |---|---|---|---|---|
-| T-011 | `tests/ml` com modelo sintético mínimo; marcadores `gpu`/`slow` | TODO | M | BAIXO |
-| T-012 | `agent-evaluation.md`: métricas e 6 cenários controlados | TODO | M | BAIXO |
-| T-013 | Demonstração ponta a ponta com dados sintéticos + retomada via `/next` | TODO | M | MÉDIO |
+| T-011 | `tests/ml` com modelo sintético mínimo; marcadores `gpu`/`slow` | AWAITING_MERGE | M | BAIXO |
+| T-012 | `agent-evaluation.md`: métricas e 6 cenários controlados | READY | M | BAIXO |
+| T-013 | Demonstração ponta a ponta com dados sintéticos + retomada via `/next` | READY | M | MÉDIO |
 
 Dependências: Lote 1 → 2 → 3 → 4. Falha da T-007 não bloqueia T-008+ (segue perfil `cpu`).
