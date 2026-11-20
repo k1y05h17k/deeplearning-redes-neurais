@@ -8,10 +8,10 @@
 |---|---|
 | Fase | 4 — Implementação incremental |
 | Lote | 1 — Fundação e camada de agentes |
-| Tarefa atual | nenhuma em execução; T-002, T-003, T-004 `AWAITING_MERGE` (Tech Lead APPROVED) |
-| Branch de trabalho | `task/T-004-state-and-adrs` (empilhada sobre T-003 → T-002 → `main`) |
-| Último gate concluído | Gate B (2026-11-20) |
-| Próximo gate | MERGE do Lote 1 (humano) |
+| Tarefa atual | T-003a — Endurecimento de permissões (`IN_PROGRESS`) |
+| Branch de trabalho | `task/T-003a-permission-hardening` (base `main`) |
+| Último gate concluído | MERGE do Lote 1 (2026-11-20) |
+| Próximo gate | Revisões da T-003a (Security, Tech Lead) → MERGE da T-003a (humano) |
 
 ## Gates
 
@@ -20,22 +20,21 @@
 | Fase 1 (auditoria) | 2026-11-20 | Relatório de discovery | Usuário: "aprovado" |
 | A | 2026-11-20 | ADR-0001: LEVEL 1, uv, Docker cpu/rocm, tracking local, Git local + `make ci`, 3 subagentes revisores, catálogo ENG-* ativo/condicional | Usuário: "ok" |
 | B | 2026-11-20 | Backlog completo (Lotes 1–4) como plano + execução do Lote 1 (git init, commits locais em branches) | Usuário: "ok" |
+| MERGE Lote 1 | 2026-11-20 | Fast-forward T-002 → T-003 → T-004 na `main` (`db9e867`) | Usuário: "ok" |
+| B (T-003a) | 2026-11-20 | Opção (a) para os achados MEDIUM de segurança: nova tarefa T-003a antes do Lote 2 | Usuário: "ok" |
 
 Exceção registrada: T-001 foi commitada direto na `main` (bootstrap do repositório), aprovada
-pelo Tech Lead.
+pelo Tech Lead. Commits de STATE UPDATE após merge gate são feitos na `main` (pipeline §1).
 
 ## Última decisão aprovada
 
-Gate B: backlog dos Lotes 1–4 aprovado como plano; somente o Lote 1 autorizado para execução.
+Achados MEDIUM do Security Reviewer (T-003) tratados pela T-003a antes do Lote 2.
 Lotes 2, 3 e 4 estão `TODO` e exigem ordem explícita antes de iniciar.
 
 ## Pendências
 
-1. **Decisão do usuário**: achados MEDIUM do Security Reviewer na T-003 (permissões em
-   `.claude/settings.json` e Bash dos subagentes revisores) — ver `tasks/T-003.md`. Deve ser
-   registrada antes da T-005.
-2. Merge gate do Lote 1 (fast-forward T-002 → T-003 → T-004 na `main`) — requer ok do usuário.
-3. Verificação manual pelo usuário: `$next` no Codex (T-003, critério 5).
+1. Implementar e revisar a T-003a.
+2. Verificação manual pelo usuário: `$next` no Codex (T-003, critério 5).
 
 ## Bloqueadores
 
@@ -43,5 +42,5 @@ nenhum
 
 ## Próxima ação
 
-Aguardar do usuário: (a) ok para o merge fast-forward do Lote 1; (b) decisão sobre os
-achados MEDIUM de segurança. Depois, aguardar ordem explícita para iniciar o Lote 2.
+Implementar a T-003a na branch `task/T-003a-permission-hardening`, rodar Security e Tech Lead,
+e pedir ok do usuário para o merge. Depois, aguardar ordem explícita para iniciar o Lote 2.
