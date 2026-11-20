@@ -60,6 +60,13 @@
 Problema de negócio, dados, modelo, métricas, banco de dados, API, remoto Git / GitHub Actions,
 MLflow, DVC, Agents SDK, agentes de aplicação, LEVEL 2/3.
 
+## Fontes (consultadas em 2026-11-20)
+
+- ROCm Core SDK 10.2.0 release notes — https://rocm.docs.amd.com/en/latest/release.html
+- Tags `rocm/pytorch` — API do Docker Hub (`hub.docker.com/v2/repositories/rocm/pytorch/tags`)
+- Claude Code: sub-agents, slash-commands/skills, memory, permissions — https://code.claude.com/docs/en/
+- Codex skills — https://learn.chatgpt.com/docs/build-skills
+
 ## Critério de revisão
 
 Reavaliar quando: (a) houver requisito de negócio aprovado; (b) houver mais de um colaborador ou

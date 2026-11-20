@@ -20,10 +20,11 @@ O mesmo status deve aparecer no `BACKLOG.md`, no arquivo da tarefa e (para a tar
 
 ## 2. Contrato de tarefa (`docs/agents/tasks/T-NNN.md`)
 
-Campos obrigatórios (modelo em `tasks/_template.md`): ID, título, lote, status, branch, base,
-objetivo, contexto mínimo, escopo (dentro/fora), arquivos permitidos, critérios de aceite,
-restrições, padrões ENG-* aplicáveis, papéis acionados (com motivo), verificações exigidas,
-evidências, tentativas, rollback, seção `## Handoffs`.
+Campos obrigatórios — exatamente as seções de `tasks/_template.md`: tabela (lote, status, branch,
+base, complexidade, risco), objetivo, contexto mínimo, escopo (dentro/fora), arquivos permitidos,
+critérios de aceite, restrições, padrões ENG-* aplicáveis, papéis acionados (com motivo),
+verificações exigidas, rollback, tentativas e `## Handoffs`. As **evidências** ficam no campo
+`TESTS` de cada handoff (não há seção separada).
 
 **Arquivos permitidos** é uma lista fechada: qualquer arquivo alterado fora dela é violação de
 escopo (GR-01), verificável com `git diff --name-only <base>...HEAD`.

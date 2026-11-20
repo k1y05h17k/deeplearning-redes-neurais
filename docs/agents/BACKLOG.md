@@ -12,28 +12,28 @@ Status conforme `execution-contracts.md` §1. Detalhes de cada tarefa em `tasks/
 | T-003 | Adaptadores Claude Code / Codex | IN_REVIEW | M | BAIXO |
 | T-004 | Estado, contratos e ADRs | IN_REVIEW | S | BAIXO |
 
-## Lote 2 — Ambiente reproduzível · Gate B: plano aprovado; execução aguardando ordem
+## Lote 2 — Ambiente reproduzível · Gate B: plano aprovado; execução **não autorizada** (requer ordem explícita)
 
 | ID | Título | Status | Cx | Risco |
 |---|---|---|---|---|
-| T-005 | `pyproject.toml` + `uv.lock` (lock gerado no container) | READY | M | MÉDIO |
-| T-006 | `Dockerfile.cpu`, `compose.yaml` (perfil `cpu`), `.dockerignore`, `Makefile` | READY | M | MÉDIO |
-| T-007 | Spike ROCm: `Dockerfile.rocm`, perfil `rocm`, `scripts/gpu_check.py`, ADR-0002 | READY | L | MÉDIO |
+| T-005 | `pyproject.toml` + `uv.lock` (lock gerado no container) | TODO | M | MÉDIO |
+| T-006 | `Dockerfile.cpu`, `compose.yaml` (perfil `cpu`), `.dockerignore`, `Makefile` | TODO | M | MÉDIO |
+| T-007 | Spike ROCm: `Dockerfile.rocm`, perfil `rocm`, `scripts/gpu_check.py`, ADR-0002 | TODO | L | MÉDIO |
 
-## Lote 3 — Catálogo ENG-* e núcleo · Gate B: plano aprovado; execução aguardando ordem
-
-| ID | Título | Status | Cx | Risco |
-|---|---|---|---|---|
-| T-008 | Catálogo `docs/engineering-standards/` (índice + domínios ativos) | READY | L | BAIXO |
-| T-009 | `config`, `seeding`, `logging`, `device` + `tests/unit` | READY | M | BAIXO |
-| T-010 | `runs.py` (runs imutáveis) + manifesto de dados + testes | READY | M | BAIXO |
-
-## Lote 4 — Validação do framework · Gate B: plano aprovado; execução aguardando ordem
+## Lote 3 — Catálogo ENG-* e núcleo · Gate B: plano aprovado; execução **não autorizada** (requer ordem explícita)
 
 | ID | Título | Status | Cx | Risco |
 |---|---|---|---|---|
-| T-011 | `tests/ml` com modelo sintético mínimo; marcadores `gpu`/`slow` | READY | M | BAIXO |
-| T-012 | `agent-evaluation.md`: métricas e 6 cenários controlados | READY | M | BAIXO |
-| T-013 | Demonstração ponta a ponta com dados sintéticos + retomada via `/next` | READY | M | MÉDIO |
+| T-008 | Catálogo `docs/engineering-standards/` (índice + domínios ativos) | TODO | L | BAIXO |
+| T-009 | `config`, `seeding`, `logging`, `device` + `tests/unit` | TODO | M | BAIXO |
+| T-010 | `runs.py` (runs imutáveis) + manifesto de dados + testes | TODO | M | BAIXO |
+
+## Lote 4 — Validação do framework · Gate B: plano aprovado; execução **não autorizada** (requer ordem explícita)
+
+| ID | Título | Status | Cx | Risco |
+|---|---|---|---|---|
+| T-011 | `tests/ml` com modelo sintético mínimo; marcadores `gpu`/`slow` | TODO | M | BAIXO |
+| T-012 | `agent-evaluation.md`: métricas e 6 cenários controlados | TODO | M | BAIXO |
+| T-013 | Demonstração ponta a ponta com dados sintéticos + retomada via `/next` | TODO | M | MÉDIO |
 
 Dependências: Lote 1 → 2 → 3 → 4. Falha da T-007 não bloqueia T-008+ (segue perfil `cpu`).

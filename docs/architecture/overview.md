@@ -29,14 +29,14 @@ apenas a forma atual do sistema.
 - Configuração específica de ferramenta (`.claude/`) só referencia `.agents/`; nunca o inverso.
 - Não há banco de dados, API, serviço persistente ou agente de aplicação (N/A no LEVEL 1).
 
-## Implementado até agora
+## Estado dos componentes
 
 | Componente | Estado |
 |---|---|
 | Esqueleto do repositório | Implementado (T-001) |
-| Camada canônica de agentes | Implementado (T-002) |
-| Adaptadores Claude Code / Codex | Implementado (T-003) |
-| Estado, contratos e ADRs | Implementado (T-004) |
+| Camada canônica de agentes | Em revisão (T-002) |
+| Adaptadores Claude Code / Codex | Em revisão (T-003) |
+| Estado, contratos e ADRs | Em revisão (T-004) |
 | Ambiente Docker | Planejado (Lote 2) |
 | Catálogo ENG-* e núcleo da biblioteca | Planejado (Lote 3) |
 | Validação do framework | Planejado (Lote 4) |
