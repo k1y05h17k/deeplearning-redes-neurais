@@ -29,6 +29,8 @@ build-backend = "uv_build"
 # --- uv -----------------------------------------------------------------------
 [tool.uv]
 required-version = ">=0.13,<0.14"
+# Only the platform the containers run on; keeps the lock small and auditable.
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
 
 [[tool.uv.index]]
 name = "pytorch-cpu"
@@ -42,6 +44,8 @@ torch = { index = "pytorch-cpu" }
 [tool.ruff]
 line-length = 100
 target-version = "py314"
+# Python only: ruff >= 0.17 would otherwise also format Markdown documentation.
+include = ["*.py", "*.pyi"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
