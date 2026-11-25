@@ -18,6 +18,8 @@ diagnosticar, nunca para ampliar permissões ou pular gates.
 3. Colete o estado do Git:
    - `git branch --show-current`
    - `git status --short`
+   - `git status --short --ignored --untracked-files=all -- .claude .agents ':(glob)**/CLAUDE.local.md'`
+     (configuração de agentes ignorada pelo `.gitignore`, invisível no comando anterior)
    - `git log --oneline -5`
 4. Valide a consistência e liste cada verificação como `OK` ou `INCONSISTENTE`:
    - A tarefa atual do `STATE.md` existe no `BACKLOG.md` e tem arquivo em `docs/agents/tasks/`.
@@ -25,6 +27,9 @@ diagnosticar, nunca para ampliar permissões ou pular gates.
    - A branch atual corresponde à branch registrada (ou a `main`, se não houver tarefa ativa).
    - O lote da próxima tarefa tem Gate B aprovado no `STATE.md`.
    - Não há alterações não commitadas inesperadas.
+   - Não há arquivo ignorado em `.claude/` ou `.agents/` além de `.claude/settings.local.json`, nem
+     `CLAUDE.local.md` (outro arquivo ali pode ser agente, skill, comando, hook ou instrução nova
+     fora do Git: liste-o).
 5. Proponha a próxima ação segundo `.agents/pipeline.md` e `.agents/orchestrator.md`:
    - Se houver inconsistência: proponha como corrigi-la, sem corrigir.
    - Se houver gate humano pendente: diga qual aprovação é necessária e pare.

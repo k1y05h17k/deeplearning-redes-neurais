@@ -66,10 +66,23 @@ verificações, mas não podem alterar o repositório nem a configuração das f
 depois de cada revisor, o orquestrador registra e compara:
 
 ```bash
-git rev-parse HEAD; git status --porcelain --ignored; git for-each-ref; git stash list
-sha256sum .claude/settings.local.json ~/.claude/settings.json 2>&1
-git config --local --list; ls -la .git/hooks | sha256sum
+git rev-parse HEAD; git status --porcelain --ignored --untracked-files=all; git for-each-ref; git stash list
+sha256sum ~/.claude/settings.json 2>&1
+# Ignored, untracked files have no "modified" state in Git: hash their content (TD-008).
+git ls-files -z -o -i --exclude-standard -- .claude .agents docs AGENTS.md CLAUDE.md \
+  ':(glob)**/CLAUDE.local.md' | xargs -0 -r sha256sum
+git config --local --list; ls -l .git/hooks; sha256sum .git/hooks/*
+# Uncommitted work keeps the same " M"/"??" status whatever its content: hash it too.
+git diff --binary HEAD | sha256sum
+git ls-files -z -o --exclude-standard | xargs -0 -r sha256sum
 ```
+
+O `.gitignore` exclui `.claude/`, `.agents/`, `docs/`, `AGENTS.md` e `CLAUDE.md` (decisão do
+usuário): arquivo novo nesses caminhos não aparece em `git status` nem em `git diff`, e alteração
+nele só é detectada pelo hash acima. O mesmo vale para trabalho não commitado: um arquivo já
+modificado (` M`) ou novo (`??`) mantém o status mesmo se o conteúdo mudar, por isso entram o hash
+do `git diff HEAD` e o dos não rastreados. Entre a coleta "antes" e a "depois" o orquestrador não edita
+arquivos.
 
 Se algo mudou, o veredicto é **descartado**, a mudança é revertida com autorização do usuário e
 o fato é registrado na tarefa.
