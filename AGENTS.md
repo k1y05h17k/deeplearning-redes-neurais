@@ -7,8 +7,9 @@ Ferramentas específicas têm apenas adaptadores finos (`CLAUDE.md`, `.claude/`)
 
 - Nome: `deeplearning-redes-neurais` · pacote Python: `deeplearning_redes_neurais`.
 - Nível: **LEVEL 1 — Prototype** (ver `docs/adr/0001-arquitetura-level1.md`).
-- Objetivo atual: construir um **engineering framework** reutilizável. O problema de negócio,
-  os dados e o modelo **não estão definidos**: não invente datasets, modelos, APIs ou requisitos.
+- Objetivo atual: trabalho acadêmico **PlantVillage — Folhas CNN**: CNN do zero × transfer learning
+  em TensorFlow/Keras ([REQ-001](docs/requirements/REQ-001.md), ADR-0004 a 0006). Não invente
+  requisitos, dados, métricas ou resultados; o que não estiver no REQ-001 é dúvida (GR-04).
 - Idioma da documentação: português. Código, identificadores e mensagens de commit: inglês.
 
 ## 2. Regras críticas (sempre valem, em qualquer nível)
