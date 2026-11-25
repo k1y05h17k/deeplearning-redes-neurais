@@ -1,0 +1,30 @@
+# Gate 6 smoke (T-025): model B on 1% of train, one epoch in each phase. PRELIMINARY: never compared.
+category: PRELIMINARY
+group: BASELINE
+seed: 42
+split_sha256: 856626bf09a4617baa9af14f1d596faa4db8edc4beabfeb31891688c0e016574
+model:
+  architecture: RESNET50
+  dropout: 0.2
+optimizer:
+  name: adam
+loss:
+  name: cross_entropy
+  class_weights: false
+  label_smoothing: 0.0
+training:
+  batch_size: 32
+  image_size: 224
+  augmentation: true
+  patience: 3
+  train_fraction: 0.01
+  phases:
+    - trainable: head
+      max_epochs: 1
+      learning_rate: 0.001
+    - trainable: conv5
+      max_epochs: 1
+      learning_rate: 0.0001
+    - trainable: all
+      max_epochs: 1
+      learning_rate: 0.00001
