@@ -3,13 +3,17 @@ name = "deeplearning-redes-neurais"
 version = "0.1.0"
 description = "Agent-driven engineering framework for a future ML/DL project (LEVEL 1)."
 readme = "README.md"
-requires-python = ">=3.14,<3.15"
+requires-python = ">=3.12,<3.13"
 dependencies = [
+    # Dataset download at a pinned revision (ADR-0005); used only by the `data-net` service.
+    "huggingface-hub>=2.4,<3",
     "pydantic>=2,<3",
     "pyyaml>=6,<7",
-    # Same version as the ROCm image (ADR-0001). In the `rocm` profile torch comes from the
-    # image and is excluded with `uv sync --no-install-package torch`.
-    "torch==2.15.0",
+    # Grouped, stratified validation split (T-020, ADR-0005).
+    "scikit-learn>=1.8,<2",
+    # Stable release matching the ROCm image's TF 2.21 (ADR-0004). In the `rocm` profile
+    # tensorflow/keras come from the image and are excluded with `--no-install-package`.
+    "tensorflow==2.21.0",
 ]
 
 [dependency-groups]
@@ -20,6 +24,11 @@ dev = [
     "pytest-cov",
     "ruff",
     "types-pyyaml",
+]
+# Local exploration only (T-022a): installed in the `lab` image, never in `dev` or `rocm`.
+lab = [
+    "jupyterlab>=4.4,<5",
+    "matplotlib>=3.10,<4",
 ]
 
 [build-system]
@@ -32,18 +41,10 @@ required-version = ">=0.13,<0.14"
 # Only the platform the containers run on; keeps the lock small and auditable.
 environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
 
-[[tool.uv.index]]
-name = "pytorch-cpu"
-url = "https://download.pytorch.org/whl/cpu"
-explicit = true
-
-[tool.uv.sources]
-torch = { index = "pytorch-cpu" }
-
 # --- Quality tools ------------------------------------------------------------
 [tool.ruff]
 line-length = 100
-target-version = "py314"
+target-version = "py312"
 # Python only: ruff >= 0.17 would otherwise also format Markdown documentation.
 include = ["*.py", "*.pyi"]
 
@@ -54,9 +55,15 @@ select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
 "tests/**" = ["S101"]  # assert is the pytest idiom
 
 [tool.mypy]
-python_version = "3.14"
+python_version = "3.12"
 strict = true
 files = ["src"]
+
+# TensorFlow, Keras (ADR-0004) and scikit-learn (T-020) ship no type information; their calls are
+# typed as Any.
+[[tool.mypy.overrides]]
+module = ["tensorflow", "tensorflow.*", "keras", "keras.*", "sklearn", "sklearn.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

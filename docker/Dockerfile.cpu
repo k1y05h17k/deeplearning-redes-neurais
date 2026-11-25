@@ -1,8 +1,10 @@
 # syntax=docker/dockerfile:1
 # CPU development image (default profile). See docker/README.md and ADR-0001.
 # Base images are pinned by digest (ENG-CONTAINER). Update tag + digest together.
+# Python 3.12 matches the ROCm TensorFlow image (ADR-0004). Only the uv binary is taken from the
+# uv image, so its bundled Python version does not matter.
 
-ARG PYTHON_IMAGE=python:3.14-slim-trixie@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f
+ARG PYTHON_IMAGE=python:3.12-slim-trixie@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
 ARG UV_IMAGE=ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:da0f1f04404173d7d2fa158112e09624d5a80262efa86c89882b68389dfd44eb
 
 FROM ${UV_IMAGE} AS uv
@@ -39,3 +41,23 @@ RUN uv sync --frozen --group dev \
     && chown -R app:app /work
 USER app
 CMD ["python", "-c", "import deeplearning_redes_neurais as p; print(p.__version__)"]
+
+# --- lab: dev + JupyterLab and matplotlib, for local exploration only (T-022a) -
+FROM deps AS lab-deps
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --frozen --no-install-project --no-build --group dev --group lab
+
+FROM dev AS lab
+USER root
+COPY --from=lab-deps /opt/venv /opt/venv
+RUN uv sync --frozen --group dev --group lab \
+    && chown -R app:app /work
+USER app
+ENV JUPYTER_CONFIG_DIR=/tmp/jupyter/config \
+    JUPYTER_DATA_DIR=/tmp/jupyter/data \
+    JUPYTER_RUNTIME_DIR=/tmp/jupyter/runtime \
+    IPYTHONDIR=/tmp/jupyter/ipython \
+    MPLCONFIGDIR=/tmp/jupyter/matplotlib
+# The copy is checked against the versioned split before Jupyter starts. No terminals: the lab
+# runs notebooks only.
+CMD ["sh", "-c", "python -m deeplearning_redes_neurais.explore verify /work/reports/data/split-color.csv /work/data/interim/explore && exec jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --ServerApp.root_dir=/work/notebooks --ServerApp.terminals_enabled=False"]

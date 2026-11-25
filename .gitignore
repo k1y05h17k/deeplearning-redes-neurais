@@ -37,9 +37,15 @@ dist/
 # --- Notebooks --------------------------------------------------------------
 .ipynb_checkpoints/
 
-# --- Configuração local de ferramentas de agentes ---------------------------
-.claude/settings.local.json
+# --- Configuração de ferramentas de agentes ---------------------------------
+/.claude/
+/.agents/
+/AGENTS.md
+/CLAUDE.md
 CLAUDE.local.md
+
+# --- Documentação ----------------------------------------------------------
+/docs/
 
 # --- IDE / SO ---------------------------------------------------------------
 .vscode/*
