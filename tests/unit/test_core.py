@@ -4,12 +4,17 @@ import random
 import traceback
 from pathlib import Path
 
+import numpy as np
 import pytest
-import torch
+import tensorflow as tf
 from pydantic import BaseModel
 
 from deeplearning_redes_neurais.config import ConfigError, load_config
-from deeplearning_redes_neurais.device import select_device
+from deeplearning_redes_neurais.device import (
+    DeviceConfigError,
+    gpu_memory_limit_mib,
+    select_device,
+)
 from deeplearning_redes_neurais.logging import JsonFormatter, configure_logging
 from deeplearning_redes_neurais.seeding import set_seed
 
@@ -41,37 +46,113 @@ def test_load_config_rejects_invalid_yaml_without_echoing_values(
     assert "example-secret" not in "".join(traceback.format_exception(raised.value))
 
 
-def test_seed_repeats_python_and_cpu_torch_sequences() -> None:
+def test_seed_repeats_python_numpy_and_tensorflow_sequences() -> None:
     set_seed(42)
     expected_python = random.getstate()
-    expected_tensor = torch.rand(8, device="cpu")
+    expected_numpy = np.random.get_state()[1].copy()
+    expected_tensor = tf.random.uniform((8,)).numpy()
 
     set_seed(42)
 
     assert random.getstate() == expected_python
-    assert torch.equal(torch.rand(8, device="cpu"), expected_tensor)
+    np.testing.assert_array_equal(np.random.get_state()[1], expected_numpy)
+    np.testing.assert_array_equal(tf.random.uniform((8,)).numpy(), expected_tensor)
+
+
+class _FakeConfig:
+    def __init__(self, gpus: list[str], *, initialized: bool = False) -> None:
+        self.gpus = gpus
+        self.initialized = initialized
+        self.calls: list[tuple[str, int]] = []
+        self.current: list[tf.config.LogicalDeviceConfiguration] = []
+
+    def list_physical_devices(self, kind: str) -> list[str]:
+        assert kind == "GPU"
+        return self.gpus
+
+    def set_logical_device_configuration(
+        self, gpu: str, config: list[tf.config.LogicalDeviceConfiguration]
+    ) -> None:
+        if self.initialized:
+            raise RuntimeError("Virtual devices cannot be modified after being initialized")
+        self.calls.append((gpu, config[0].memory_limit))
+        self.current = config
+
+    def get_logical_device_configuration(
+        self, gpu: str
+    ) -> list[tf.config.LogicalDeviceConfiguration]:
+        return self.current
+
+
+def _patch_config(monkeypatch: pytest.MonkeyPatch, fake: _FakeConfig) -> None:
+    for name in (
+        "list_physical_devices",
+        "set_logical_device_configuration",
+        "get_logical_device_configuration",
+    ):
+        monkeypatch.setattr(tf.config, name, getattr(fake, name))
 
 
 @pytest.mark.parametrize(
-    ("hip", "available", "force_cpu", "expected"),
+    ("gpus", "force_cpu", "expected", "capped"),
     [
-        (None, True, False, "cpu"),
-        ("6.4", False, False, "cpu"),
-        ("6.4", True, True, "cpu"),
-        ("6.4", True, False, "cuda"),
+        ([], False, "/CPU:0", []),
+        (["gpu0"], True, "/CPU:0", ["gpu0"]),
+        (["gpu0"], False, "/GPU:0", ["gpu0"]),
+        (["gpu0", "gpu1"], False, "/GPU:0", ["gpu0", "gpu1"]),
     ],
 )
-def test_select_device(
+def test_select_device_caps_vram_whenever_a_gpu_is_visible(
     monkeypatch: pytest.MonkeyPatch,
-    hip: str | None,
-    available: bool,
+    gpus: list[str],
     force_cpu: bool,
     expected: str,
+    capped: list[str],
 ) -> None:
-    monkeypatch.setattr(torch.version, "hip", hip)
-    monkeypatch.setattr(torch.cuda, "is_available", lambda: available)
+    monkeypatch.setenv("GPU_MEMORY_LIMIT_MIB", "2048")
+    fake = _FakeConfig(gpus)
+    _patch_config(monkeypatch, fake)
 
-    assert select_device(force_cpu=force_cpu).type == expected
+    assert select_device(force_cpu=force_cpu) == expected
+    assert fake.calls == [(gpu, 2048) for gpu in capped]
+
+
+def test_select_device_accepts_an_existing_identical_cap(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("GPU_MEMORY_LIMIT_MIB", raising=False)
+    fake = _FakeConfig(["gpu0"])
+    _patch_config(monkeypatch, fake)
+    assert select_device() == "/GPU:0"
+    fake.initialized = True
+
+    assert select_device() == "/GPU:0"
+    assert fake.calls == [("gpu0", 10240)]
+
+
+def test_select_device_refuses_an_uncapped_initialized_gpu(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _patch_config(monkeypatch, _FakeConfig(["gpu0"], initialized=True))
+
+    with pytest.raises(RuntimeError, match="without the VRAM cap"):
+        select_device()
+
+
+@pytest.mark.gpu
+def test_vram_cap_is_applied_before_tests_run() -> None:
+    gpus = tf.config.list_physical_devices("GPU")
+    if not gpus:
+        pytest.skip("ROCm device unavailable")
+    limit = gpu_memory_limit_mib()
+    for gpu in gpus:
+        assert [c.memory_limit for c in tf.config.get_logical_device_configuration(gpu)] == [limit]
+
+
+@pytest.mark.parametrize("value", ["", "ten", "1.5", "0", "-1"])
+def test_invalid_gpu_memory_limit_is_rejected(monkeypatch: pytest.MonkeyPatch, value: str) -> None:
+    monkeypatch.setenv("GPU_MEMORY_LIMIT_MIB", value)
+
+    with pytest.raises(DeviceConfigError, match=r"^GPU_MEMORY_LIMIT_MIB must be a positive"):
+        gpu_memory_limit_mib()
 
 
 def test_json_formatter_includes_run_id() -> None:

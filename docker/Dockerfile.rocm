@@ -1,32 +1,40 @@
 # syntax=docker/dockerfile:1
-# ROCm (AMD GPU) development image — optional profile. See docker/README.md and ADR-0003.
-# torch comes from the official ROCm image; the project environment is a venv with
-# --system-site-packages so it sees that torch, and `uv sync` installs everything else from
-# uv.lock except torch.
+# ROCm (AMD GPU) image with TensorFlow — optional profile. See docker/README.md, ADR-0004 and
+# ADR-0003 (isolation rules, unchanged).
+# TensorFlow (`tensorflow_rocm`) and Keras (`keras-nightly`) come from the official AMD image. The
+# project and its dev tools go into a uv venv that also sees the image's packages
+# (--system-site-packages); the locked `tensorflow` and `keras` wheels are NOT installed (T-016).
 
-ARG ROCM_IMAGE=rocm/pytorch:rocm10.2.0_ubuntu26.04_py3.14_pytorch_release_2.15.0@sha256:968ac665057dc6c7d48957ce3198dbacd156a960e27f932641498c9de786c102
+ARG ROCM_TF_IMAGE=rocm/tensorflow:rocm10.2-ubuntu24.04-py3.12-tf2.21@sha256:67c59b25436bd3c93319d59adc30317ad889f7be38bbdd9182233f800f40873b
 ARG UV_IMAGE=ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:da0f1f04404173d7d2fa158112e09624d5a80262efa86c89882b68389dfd44eb
 
 FROM ${UV_IMAGE} AS uv
 
-FROM ${ROCM_IMAGE} AS dev
+FROM ${ROCM_TF_IMAGE} AS dev
 COPY --from=uv /usr/local/bin/uv /usr/local/bin/uv
 ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_PYTHON=/usr/bin/python3 \
     UV_PYTHON_DOWNLOADS=never \
+    UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
-    UV_NO_SYNC=1 \
     PATH=/opt/venv/bin:$PATH \
     PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    TF_CPP_MIN_LOG_LEVEL=1
+# Ubuntu Python packages unused by TensorFlow or the project, flagged by `make audit-rocm`
+# (T-016). Removing them also removes software-properties-common and launchpadlib.
+RUN apt-get purge -y python3-cryptography python3-jwt python3-oauthlib python3-httplib2 \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /work
 COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv venv --system-site-packages --python /usr/bin/python3 /opt/venv \
-    && uv sync --frozen --group dev --no-install-package torch --no-install-project --no-build \
-    && uv sync --frozen --group dev --no-install-package torch \
+    uv venv --system-site-packages /opt/venv \
+    && uv sync --frozen --no-build --group dev \
+        --no-install-package tensorflow --no-install-package keras \
+    && /opt/venv/bin/python -c "import tensorflow as tf; assert tf.sysconfig.get_build_info()['is_rocm_build']" \
     && chown -R 1000:1000 /work
-# UID 1000 already exists in the base image (user `ubuntu`); GPU access comes from the host
-# `render` GID added by compose (group_add), not from privileges.
+ENV UV_NO_SYNC=1
+# GPU access comes from the host `render` GID added by compose (group_add), not from privileges.
 USER 1000:1000
 CMD ["python", "scripts/gpu_check.py"]

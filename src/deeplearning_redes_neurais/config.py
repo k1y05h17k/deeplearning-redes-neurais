@@ -18,7 +18,7 @@ def load_config[ConfigT: BaseModel](path: Path, schema: type[ConfigT]) -> Config
         mark = error.problem_mark
         location = f" at line {mark.line + 1}, column {mark.column + 1}" if mark else ""
         raise ConfigError(f"{path}: invalid YAML{location}") from None
-    except yaml.YAMLError, UnicodeError:
+    except (yaml.YAMLError, UnicodeError):
         raise ConfigError(f"{path}: expected valid UTF-8 YAML") from None
 
     if not isinstance(document, dict):

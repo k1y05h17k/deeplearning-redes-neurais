@@ -8,9 +8,9 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 from uuid import uuid4
 
-import torch
+import keras
+import tensorflow as tf
 from pydantic import BaseModel
-from torch import nn
 
 from deeplearning_redes_neurais.config import load_config
 from deeplearning_redes_neurais.data_manifest import collect_manifest
@@ -51,12 +51,14 @@ def main() -> None:
 
         device = select_device(force_cpu=True)
         set_seed(config.seed)
-        inputs = torch.tensor(json.loads(sample.read_text(encoding="utf-8")), device=device)
-        model = nn.Linear(2, 2, device=device)
-        optimizer = torch.optim.SGD(model.parameters(), lr=config.learning_rate)
-        loss = nn.functional.mse_loss(model(inputs), inputs)
-        loss.backward()
-        optimizer.step()
+        with tf.device(device):
+            inputs = tf.constant(json.loads(sample.read_text(encoding="utf-8")), tf.float32)
+            model = keras.Sequential([keras.Input((2,)), keras.layers.Dense(2)])
+            optimizer = keras.optimizers.SGD(learning_rate=config.learning_rate)
+            with tf.GradientTape() as tape:
+                loss = keras.losses.MeanSquaredError()(inputs, model(inputs))
+            gradients = tape.gradient(loss, model.trainable_weights)
+            optimizer.apply_gradients(zip(gradients, model.trainable_weights, strict=True))
         if collect_manifest(raw) != manifest:
             raise RuntimeError("Synthetic raw data changed during the demo")
 
@@ -71,7 +73,7 @@ def main() -> None:
             data_hashes={entry.path: entry.sha256 for entry in manifest},
             device=str(device),
             duration_seconds=perf_counter() - started,
-            metrics={"synthetic_loss": loss.item()},
+            metrics={"synthetic_loss": float(loss)},
         ),
     )
     logger.info("Run saved to %s", record / "run.json", extra=extra)
