@@ -55,6 +55,27 @@ services:
       - ./pyproject.toml:/work/pyproject.toml:ro
       - ./uv.lock:/work/uv.lock:ro
 
+  # Network only for the dataset download (T-018, ADR-0005). It sees the package source
+  # (read-only) and data/raw; not .env, .git, docs or the agent configuration.
+  data-net:
+    <<: *dev-cpu
+    volumes:
+      - ./src:/work/src:ro
+      - ./data/raw:/work/data/raw
+    environment:
+      <<: *env
+      HF_HOME: /tmp/hf-home
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+
+  # Network only for the single download of the ImageNet weights of ResNet50 (T-023). It sees the
+  # package source (read-only) and artifacts/pretrained; not .env, .git, data or docs.
+  weights-net:
+    <<: *dev-cpu
+    volumes:
+      - ./src:/work/src:ro
+      - ./artifacts/pretrained:/work/artifacts/pretrained
+
   dev-rocm:
     <<: *hardening
     profiles: ["rocm"]
@@ -65,8 +86,12 @@ services:
     image: deeplearning-redes-neurais:rocm
     working_dir: /work
     volumes: *mounts
-    environment: *env
+    environment:
+      <<: *env
+      GPU_MEMORY_LIMIT_MIB: ${GPU_MEMORY_LIMIT_MIB:-10240}
     network_mode: none
+    # The GPU also drives the desktop: TensorFlow is capped so the compositor keeps VRAM.
+    # Without the cap the session crashed (kernel: "Failed to pin framebuffer", T-015).
     # Minimal GPU access (ADR-0003): compute device + one render node, via the host `render`
     # group. No privileged, no ipc: host, no seccomp=unconfined, no extra capabilities.
     # renderD128 is the first render node; on hosts with more than one GPU, check
@@ -77,6 +102,32 @@ services:
     group_add:
       - "${RENDER_GID:-991}"
 
+  # Local JupyterLab (T-022a). Only on `lab-internal`, a Docker network without a route out: the
+  # host reaches it at 172.30.88.10:8888, nothing is published on the host's interfaces and the
+  # container has no internet access. A new token is generated at each start (printed in the log).
+  # It sees the package source and reports (read-only), the notebooks (read-write) and the
+  # exploration copy of train/val images (read-only); not data/raw, test images, .env, .git or docs.
+  lab:
+    <<: *hardening
+    profiles: ["lab"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.cpu
+      target: lab
+    image: deeplearning-redes-neurais:lab
+    working_dir: /work/notebooks
+    volumes:
+      - ./src:/work/src:ro
+      - ./reports:/work/reports:ro
+      - ./notebooks:/work/notebooks
+      - ./data/interim/explore:/work/data/interim/explore:ro
+    environment:
+      <<: *env
+      TF_CPP_MIN_LOG_LEVEL: "2"
+    networks:
+      lab-internal:
+        ipv4_address: 172.30.88.10
+
   # Network, no GPU devices: only for `make audit-rocm`.
   # No repository mount: audits the environment baked into the image.
   dev-rocm-net:
@@ -85,3 +136,11 @@ services:
     image: deeplearning-redes-neurais:rocm
     working_dir: /work
     environment: *env
+
+networks:
+  # `internal`: no gateway to other networks or the internet (T-022a).
+  lab-internal:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.88.0/24
