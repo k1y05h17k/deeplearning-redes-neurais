@@ -1,0 +1,28 @@
+# base: baseline-a.yaml
+category: COMPARATIVE
+group: E1
+seed: 42
+split_sha256: 856626bf09a4617baa9af14f1d596faa4db8edc4beabfeb31891688c0e016574
+model:
+  architecture: CNN_FROM_SCRATCH
+  blocks: 5
+  dense_units: 256
+  activation: relu
+  dropout: 0.5
+  l2: 0.0
+optimizer:
+  name: adam
+loss:
+  name: cross_entropy
+  class_weights: false
+  label_smoothing: 0.0
+training:
+  batch_size: 32
+  image_size: 224
+  augmentation: true
+  patience: 5
+  train_fraction: 0.1
+  phases:
+    - trainable: all
+      max_epochs: 20
+      learning_rate: 0.001
