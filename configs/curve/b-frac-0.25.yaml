@@ -1,0 +1,30 @@
+# base: ../comparative/e7-full-finetune.yaml
+category: COMPARATIVE
+group: E7
+seed: 42
+split_sha256: 856626bf09a4617baa9af14f1d596faa4db8edc4beabfeb31891688c0e016574
+model:
+  architecture: RESNET50
+  dropout: 0.2
+optimizer:
+  name: adam
+loss:
+  name: cross_entropy
+  class_weights: false
+  label_smoothing: 0.0
+training:
+  batch_size: 32
+  image_size: 224
+  augmentation: true
+  patience: 3
+  train_fraction: 0.25
+  phases:
+    - trainable: head
+      max_epochs: 4
+      learning_rate: 0.001
+    - trainable: conv5
+      max_epochs: 3
+      learning_rate: 0.0001
+    - trainable: all
+      max_epochs: 3
+      learning_rate: 0.00001
