@@ -1,0 +1,30 @@
+# base: e5-focal.yaml
+category: COMPARATIVE
+group: E6
+seed: 42
+split_sha256: 856626bf09a4617baa9af14f1d596faa4db8edc4beabfeb31891688c0e016574
+model:
+  architecture: CNN_FROM_SCRATCH
+  blocks: 3
+  dense_units: 128
+  activation: gelu
+  dropout: 0.5
+  l2: 1.0e-4
+optimizer:
+  name: sgd
+  momentum: 0.9
+loss:
+  name: focal
+  class_weights: false
+  label_smoothing: 0.0
+  focal_gamma: 2.0
+training:
+  batch_size: 32
+  image_size: 224
+  augmentation: true
+  patience: 5
+  train_fraction: 0.1
+  phases:
+    - trainable: all
+      max_epochs: 20
+      learning_rate: 0.01

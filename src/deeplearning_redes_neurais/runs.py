@@ -42,8 +42,8 @@ PROGRESS_FILE = "progress.json"
 # GPU hours per budget (RNF-05). E9 is paid from the reserve.
 CEILING_HOURS: dict[str, float] = {
     "PRELIMINARY": 0.5,
-    "COMPARATIVE": 5.0,
-    "FINAL": 4.0,
+    "COMPARATIVE": 5.5,
+    "FINAL": 3.5,
     "RESERVE": 0.5,
 }
 

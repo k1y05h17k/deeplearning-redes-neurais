@@ -21,7 +21,8 @@ VARIABLE = {
     "E3": ("model.activation",),
     "E4": ("model.dropout", "model.l2"),
     "E5": ("loss.",),
-    "E6": ("optimizer.", "training.phases"),
+    # The learning rate follows the optimizer; the single phase of model A stays one phase.
+    "E6": ("optimizer.", "training.phases.0.learning_rate"),
     "E7": ("training.phases",),
     "E8": ("training.augmentation",),
 }
@@ -29,12 +30,14 @@ CONFIGS = sorted(COMPARATIVE.glob("*.yaml"))
 
 
 def _flat(value: Any, prefix: str = "") -> dict[str, Any]:
-    if isinstance(value, dict):
-        flat: dict[str, Any] = {}
-        for key, item in value.items():
-            flat |= _flat(item, f"{prefix}{key}.")
-        return flat
-    return {prefix.rstrip("."): value}  # a list (the phases) is one value
+    if isinstance(value, list):
+        value = dict(enumerate(value))  # phases become training.phases.<index>.<field>
+    if not isinstance(value, dict):
+        return {prefix.rstrip("."): value}
+    flat: dict[str, Any] = {}
+    for key, item in value.items():
+        flat |= _flat(item, f"{prefix}{key}.")
+    return flat
 
 
 def _load(path: Path) -> ExperimentConfig:

@@ -520,8 +520,9 @@ def test_budget_counts_every_run_of_its_category(tmp_path: Path, metadata: RunMe
 
 
 def test_budget_ceilings_are_those_of_rnf_05() -> None:
-    # Gate 7 (user decision, 2026-11-25): model A gets up to 20 epochs on the sample.
-    assert CEILING_HOURS == {"PRELIMINARY": 0.5, "COMPARATIVE": 5, "FINAL": 4, "RESERVE": 0.5}
+    # Gate 7 (user decision, 2026-11-25): model A gets up to 20 epochs on the sample; T-027 (user
+    # decision, 2026-11-25): 0.5 h moved from FINAL to COMPARATIVE once GELU won E3.
+    assert CEILING_HOURS == {"PRELIMINARY": 0.5, "COMPARATIVE": 5.5, "FINAL": 3.5, "RESERVE": 0.5}
     assert sum(CEILING_HOURS.values()) == 10
 
 
@@ -534,7 +535,7 @@ def test_a_spent_budget_refuses_new_runs(tmp_path: Path) -> None:
     with pytest.raises(RunError, match=r"PRELIMINARY budget of 0\.5 h is spent"):
         check_budget(tmp_path, "PRELIMINARY", "BASELINE")
     assert check_budget(tmp_path, "COMPARATIVE", "E9") == 1800
-    assert check_budget(tmp_path, "COMPARATIVE", "E1") == 5 * 3600
+    assert check_budget(tmp_path, "COMPARATIVE", "E1") == 5.5 * 3600
 
 
 def test_machine_is_read_from_proc_sys_and_os_release(tmp_path: Path) -> None:
