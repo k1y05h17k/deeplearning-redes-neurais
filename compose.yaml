@@ -128,6 +128,29 @@ services:
       lab-internal:
         ipv4_address: 172.30.88.10
 
+  # The report notebook (T-032): lab image, no network, only the versioned results and the split.
+  # Its own small limits: an evaluator's machine may have fewer CPUs than the dev default (12).
+  notebook:
+    <<: *hardening
+    cpus: ${NOTEBOOK_CPUS:-1}
+    mem_limit: ${NOTEBOOK_MEM_LIMIT:-2g}
+    shm_size: 256m
+    profiles: ["lab"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.cpu
+      target: lab
+    image: deeplearning-redes-neurais:lab
+    working_dir: /work/notebooks
+    volumes:
+      - ./src:/work/src:ro
+      - ./reports:/work/reports:ro
+      - ./notebooks:/work/notebooks
+    environment:
+      <<: *env
+      TF_CPP_MIN_LOG_LEVEL: "2"
+    network_mode: none
+
   # Network, no GPU devices: only for `make audit-rocm`.
   # No repository mount: audits the environment baked into the image.
   dev-rocm-net:

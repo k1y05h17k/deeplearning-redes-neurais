@@ -150,7 +150,28 @@ train: ## Train one configuration: make train CONFIG=<yaml> RUN_ID=<id> [GATE_1=
 		$(SERVICE) python -m deeplearning_redes_neurais.training "$(CONFIG)" --run-id "$(RUN_ID)" \
 		--commit "$$commit" "$$@"
 
-.PHONY: build-lab lab-data lab weights-ingest demo train
+# The test split, once per frozen run, after Gate 8 (T-031). GPU by default; SERVICE=dev on the CPU.
+test-eval: ## Evaluate frozen runs on the test split: make test-eval RUNS="<id> ..." GATE_8=1
+	@test -n "$(RUNS)" && test -n "$(GATE_8)" || { echo "usage: make test-eval RUNS=\"<id> ...\" GATE_8=1" >&2; exit 1; }
+	$(COMPOSE) --profile $(if $(filter dev,$(SERVICE)),cpu,rocm) run --rm -T $(SERVICE) \
+		python -m deeplearning_redes_neurais.final_evaluation $(RUNS) --gate-8-passed
+
+# Versioned results for the notebook (T-032): the repository is read-only in the container, so
+# the host shell writes the file.
+results: ## Bundle the stored run results into reports/results/results.json
+	@mkdir -p reports/results
+	$(COMPOSE) --profile cpu run --rm -T dev python -m deeplearning_redes_neurais.results experiments \
+		> reports/results/results.json.tmp
+	mv reports/results/results.json.tmp reports/results/results.json
+
+# The report notebook on the CPU, without network, reading only reports/ (RF-08, RNF-08).
+# The versioned notebook has no outputs; the executed copy goes to notebooks/executed/ (ignored).
+notebook: ## Execute notebooks/relatorio.ipynb on the CPU into notebooks/executed/ (no training)
+	@mkdir -p notebooks/executed
+	$(COMPOSE) --profile lab run --rm -T --user "$$(id -u):$$(id -g)" notebook jupyter nbconvert --to notebook --execute \
+		--ExecutePreprocessor.timeout=600 relatorio.ipynb --output-dir executed --output relatorio.ipynb
+
+.PHONY: build-lab lab-data lab weights-ingest demo train test-eval results notebook
 
 demo: ## Run the CPU demonstration and save its local run record
 	@set -e; commit=$$(git rev-parse HEAD); status=$$(git status --porcelain); \

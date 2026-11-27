@@ -9,6 +9,7 @@ Ambiente canônico do projeto (ADR-0001). Nada é instalado no host além do Doc
 | `cpu` | `dev` | `docker/Dockerfile.cpu` → `deeplearning-redes-neurais:cpu` | Padrão: desenvolvimento, CI, fallback |
 | `rocm` | `dev-rocm` | `docker/Dockerfile.rocm` → `deeplearning-redes-neurais:rocm` | GPU AMD, opcional (ADR-0003) |
 | `lab` | `lab` | `docker/Dockerfile.cpu` (estágio `lab`) → `deeplearning-redes-neurais:lab` | JupyterLab local para explorar train/val (T-022a) |
+| `notebook` | `lab` | mesma imagem do `lab` | Executa `notebooks/relatorio.ipynb` sem rede (`make notebook`, T-032) |
 
 ## Imagem ROCm
 
@@ -76,6 +77,9 @@ Ambiente canônico do projeto (ADR-0001). Nada é instalado no host além do Doc
   em issues nem no runlog. (3) O kernel executa código e `notebooks/` é gravável: confira
   `git status notebooks/` antes de commitar. (4) Use `make lab`, não `docker compose run lab` direto: sem
   `data/interim/explore`, o Docker criaria a pasta no host (como root); o `make lab` confere antes.
+- `notebook` (T-032): imagem do `lab`, `network_mode: none`; monta só `src/` e `reports/` (somente leitura) e
+  `notebooks/` (gravável, a cópia executada vai para `notebooks/executed/`, ignorada). Não vê `data/`,
+  `experiments/`, `artifacts/`, `.env` nem `docs/`: o notebook só lê `reports/results/results.json` e o split. Limites próprios (1 CPU e 2 GiB por padrão; `NOTEBOOK_CPUS`, `NOTEBOOK_MEM_LIMIT`), para caber em máquinas com menos CPUs que o padrão de 12; `make notebook` roda com o UID/GID do host.
 - Limites configuráveis via `.env` (`DEV_CPUS`, `DEV_MEM_LIMIT`, `DEV_SHM_SIZE`).
 - O build não compila sdists de dependências (`--no-build`): só wheels do lock.
 - Residual: `.env`, se existir, é legível nos serviços sem rede (`dev`); os serviços com rede não
