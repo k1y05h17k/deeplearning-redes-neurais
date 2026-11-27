@@ -1,0 +1,562 @@
+{
+ "gallery": [
+  {
+   "class_name": "Apple___Apple_scab",
+   "file": "gallery/00.jpg",
+   "label": 0,
+   "source_path": "raw/color/Apple___Apple_scab/bc2ce052-84b8-4de9-bd9d-7528869b62dc___FREC_Scab 3309.JPG"
+  },
+  {
+   "class_name": "Apple___Black_rot",
+   "file": "gallery/01.jpg",
+   "label": 1,
+   "source_path": "raw/color/Apple___Black_rot/2d1ac581-1847-419e-8254-55a9caad6b2b___JR_FrgE.S 8766.JPG"
+  },
+  {
+   "class_name": "Apple___Cedar_apple_rust",
+   "file": "gallery/02.jpg",
+   "label": 2,
+   "source_path": "raw/color/Apple___Cedar_apple_rust/09239528-a0a0-4a2d-af03-c5d5f7a27710___FREC_C.Rust 4024.JPG"
+  },
+  {
+   "class_name": "Apple___healthy",
+   "file": "gallery/03.jpg",
+   "label": 3,
+   "source_path": "raw/color/Apple___healthy/79d597cf-e046-4b0e-b489-a9d24b3a8f8e___RS_HL 8014.JPG"
+  },
+  {
+   "class_name": "Blueberry___healthy",
+   "file": "gallery/04.jpg",
+   "label": 4,
+   "source_path": "raw/color/Blueberry___healthy/44d48f78-8bfd-41cc-b058-83a04fe7cde9___RS_HL 5244.JPG"
+  },
+  {
+   "class_name": "Cherry_(including_sour)___Powdery_mildew",
+   "file": "gallery/05.jpg",
+   "label": 5,
+   "source_path": "raw/color/Cherry_(including_sour)___Powdery_mildew/5468bc34-19a9-4eb2-815c-42619512da44___FREC_Pwd.M 4954.JPG"
+  },
+  {
+   "class_name": "Cherry_(including_sour)___healthy",
+   "file": "gallery/06.jpg",
+   "label": 6,
+   "source_path": "raw/color/Cherry_(including_sour)___healthy/3701b877-df2b-49cd-9bb9-066dd6f2f206___JR_HL 9734.JPG"
+  },
+  {
+   "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+   "file": "gallery/07.jpg",
+   "label": 7,
+   "source_path": "raw/color/Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/2b6bb6a5-3f70-48da-a968-13d840815bbb___RS_GLSp 9277.JPG"
+  },
+  {
+   "class_name": "Corn_(maize)___Common_rust_",
+   "file": "gallery/08.jpg",
+   "label": 8,
+   "source_path": "raw/color/Corn_(maize)___Common_rust_/RS_Rust 2580.JPG"
+  },
+  {
+   "class_name": "Corn_(maize)___Northern_Leaf_Blight",
+   "file": "gallery/09.jpg",
+   "label": 9,
+   "source_path": "raw/color/Corn_(maize)___Northern_Leaf_Blight/e9b6bee3-c097-4823-b057-c7ed167f072c___RS_NLB 4151.JPG"
+  },
+  {
+   "class_name": "Corn_(maize)___healthy",
+   "file": "gallery/10.jpg",
+   "label": 10,
+   "source_path": "raw/color/Corn_(maize)___healthy/21380f6b-1ccb-4aa3-9cf6-af8d85b8925e___R.S_HL 8340 copy.jpg"
+  },
+  {
+   "class_name": "Grape___Black_rot",
+   "file": "gallery/11.jpg",
+   "label": 11,
+   "source_path": "raw/color/Grape___Black_rot/b125ecbb-b697-48e1-bc8b-9448131af894___FAM_B.Rot 0435.JPG"
+  },
+  {
+   "class_name": "Grape___Esca_(Black_Measles)",
+   "file": "gallery/12.jpg",
+   "label": 12,
+   "source_path": "raw/color/Grape___Esca_(Black_Measles)/78a4dcba-2aa4-4897-a652-362ece64a5cc___FAM_B.Msls 3805.JPG"
+  },
+  {
+   "class_name": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+   "file": "gallery/13.jpg",
+   "label": 13,
+   "source_path": "raw/color/Grape___Leaf_blight_(Isariopsis_Leaf_Spot)/0cbd0007-b9dc-4b8a-b70f-23a5d1cff30d___FAM_L.Blight 4575.JPG"
+  },
+  {
+   "class_name": "Grape___healthy",
+   "file": "gallery/14.jpg",
+   "label": 14,
+   "source_path": "raw/color/Grape___healthy/11c32403-6d55-4f16-8c16-fae9c04a9920___Mt.N.V_HL 9008.JPG"
+  },
+  {
+   "class_name": "Orange___Haunglongbing_(Citrus_greening)",
+   "file": "gallery/15.jpg",
+   "label": 15,
+   "source_path": "raw/color/Orange___Haunglongbing_(Citrus_greening)/193e3502-8a17-4edc-b422-1c9cc980d4f3___CREC_HLB 4720.JPG"
+  },
+  {
+   "class_name": "Peach___Bacterial_spot",
+   "file": "gallery/16.jpg",
+   "label": 16,
+   "source_path": "raw/color/Peach___Bacterial_spot/5195d1ff-9d9d-4a36-bda4-43edf7ce6f3a___Rutg._Bact.S 2138.JPG"
+  },
+  {
+   "class_name": "Peach___healthy",
+   "file": "gallery/17.jpg",
+   "label": 17,
+   "source_path": "raw/color/Peach___healthy/3b9538af-7d7b-4dcb-ab57-1771e1c6aa09___Rutg._HL 2450.JPG"
+  },
+  {
+   "class_name": "Pepper,_bell___Bacterial_spot",
+   "file": "gallery/18.jpg",
+   "label": 18,
+   "source_path": "raw/color/Pepper,_bell___Bacterial_spot/b98b517c-c70a-4299-ba3d-857cd61ec4bf___JR_B.Spot 9047.JPG"
+  },
+  {
+   "class_name": "Pepper,_bell___healthy",
+   "file": "gallery/19.jpg",
+   "label": 19,
+   "source_path": "raw/color/Pepper,_bell___healthy/9b9bf01f-e632-4bc9-a903-ba708b15d876___JR_HL 7617.JPG"
+  },
+  {
+   "class_name": "Potato___Early_blight",
+   "file": "gallery/20.jpg",
+   "label": 20,
+   "source_path": "raw/color/Potato___Early_blight/096f6928-24dd-4efd-acc6-b8246318676c___RS_Early.B 8970.JPG"
+  },
+  {
+   "class_name": "Potato___Late_blight",
+   "file": "gallery/21.jpg",
+   "label": 21,
+   "source_path": "raw/color/Potato___Late_blight/dd730e05-5196-46f4-9e7b-0c01a9fdaa1b___RS_LB 3321.JPG"
+  },
+  {
+   "class_name": "Potato___healthy",
+   "file": "gallery/22.jpg",
+   "label": 22,
+   "source_path": "raw/color/Potato___healthy/4a08efaa-28cc-4356-8769-4002f4b299ef___RS_HL 1850.JPG"
+  },
+  {
+   "class_name": "Raspberry___healthy",
+   "file": "gallery/23.jpg",
+   "label": 23,
+   "source_path": "raw/color/Raspberry___healthy/dbaa5f62-187f-422b-ac84-12c6e7b12025___Mary_HL 9164.JPG"
+  },
+  {
+   "class_name": "Soybean___healthy",
+   "file": "gallery/24.jpg",
+   "label": 24,
+   "source_path": "raw/color/Soybean___healthy/d2f36bcb-8138-453c-b73c-c20b48a367cb___RS_HL 7465.JPG"
+  },
+  {
+   "class_name": "Squash___Powdery_mildew",
+   "file": "gallery/25.jpg",
+   "label": 25,
+   "source_path": "raw/color/Squash___Powdery_mildew/e9a11ef0-b6ea-4e80-8ad9-3a15216ab0a7___UMD_Powd.M 0421.JPG"
+  },
+  {
+   "class_name": "Strawberry___Leaf_scorch",
+   "file": "gallery/26.jpg",
+   "label": 26,
+   "source_path": "raw/color/Strawberry___Leaf_scorch/8d96d80c-7da8-4fde-82db-3fdc9c776d4d___RS_L.Scorch 1618.JPG"
+  },
+  {
+   "class_name": "Strawberry___healthy",
+   "file": "gallery/27.jpg",
+   "label": 27,
+   "source_path": "raw/color/Strawberry___healthy/64531481-3721-4073-879e-d1db62204a2f___RS_HL 1932.JPG"
+  },
+  {
+   "class_name": "Tomato___Bacterial_spot",
+   "file": "gallery/28.jpg",
+   "label": 28,
+   "source_path": "raw/color/Tomato___Bacterial_spot/a69cf9dd-83c8-4b5c-8cd2-dbcba3aa1eb7___UF.GRC_BS_Lab Leaf 8884.JPG"
+  },
+  {
+   "class_name": "Tomato___Early_blight",
+   "file": "gallery/29.jpg",
+   "label": 29,
+   "source_path": "raw/color/Tomato___Early_blight/e7d248e4-a5e5-431f-9061-6383c14d8526___RS_Erly.B 7426.JPG"
+  },
+  {
+   "class_name": "Tomato___Late_blight",
+   "file": "gallery/30.jpg",
+   "label": 30,
+   "source_path": "raw/color/Tomato___Late_blight/7fa16659-42cf-4bac-b0fc-41162212f6a9___GHLB2 Leaf 8620.JPG"
+  },
+  {
+   "class_name": "Tomato___Leaf_Mold",
+   "file": "gallery/31.jpg",
+   "label": 31,
+   "source_path": "raw/color/Tomato___Leaf_Mold/0443d006-9d75-4d46-9312-941f21e3791d___Crnl_L.Mold 9139.JPG"
+  },
+  {
+   "class_name": "Tomato___Septoria_leaf_spot",
+   "file": "gallery/32.jpg",
+   "label": 32,
+   "source_path": "raw/color/Tomato___Septoria_leaf_spot/4d4d398a-daf4-4013-9f92-f39dd34abf35___Keller.St_CG 2010.JPG"
+  },
+  {
+   "class_name": "Tomato___Spider_mites Two-spotted_spider_mite",
+   "file": "gallery/33.jpg",
+   "label": 33,
+   "source_path": "raw/color/Tomato___Spider_mites Two-spotted_spider_mite/c134878a-3e31-4aea-8e5d-216dce6ced23___Com.G_SpM_FL 8577.JPG"
+  },
+  {
+   "class_name": "Tomato___Target_Spot",
+   "file": "gallery/34.jpg",
+   "label": 34,
+   "source_path": "raw/color/Tomato___Target_Spot/6ef6ef8a-dde4-4255-9541-8f11c961f06b___Com.G_TgS_FL 8067.JPG"
+  },
+  {
+   "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+   "file": "gallery/35.jpg",
+   "label": 35,
+   "source_path": "raw/color/Tomato___Tomato_Yellow_Leaf_Curl_Virus/4fca9231-addd-45fc-a66d-0b98428c0dff___UF.GRC_YLCV_Lab 02352.JPG"
+  },
+  {
+   "class_name": "Tomato___Tomato_mosaic_virus",
+   "file": "gallery/36.jpg",
+   "label": 36,
+   "source_path": "raw/color/Tomato___Tomato_mosaic_virus/526f2f56-2290-422d-a454-d576aa72d466___PSU_CG 2057.JPG"
+  },
+  {
+   "class_name": "Tomato___healthy",
+   "file": "gallery/37.jpg",
+   "label": 37,
+   "source_path": "raw/color/Tomato___healthy/381203e7-7030-4782-9e47-24d50969931a___RS_HL 9759.JPG"
+  }
+ ],
+ "predictions": [
+  {
+   "category": "COMPARATIVE",
+   "errors": 666,
+   "examples": [
+    {
+     "correct": true,
+     "file": "predictions/t029-a-frac-0.5/00.jpg",
+     "predicted": "Apple___healthy",
+     "probability": 0.9630353450775146,
+     "probability_true": 0.9630353450775146,
+     "source_path": "raw/color/Apple___healthy/2e403d36-e4f2-4323-a78c-5a7330f1083c___RS_HL 7857.JPG",
+     "true": "Apple___healthy"
+    },
+    {
+     "correct": true,
+     "file": "predictions/t029-a-frac-0.5/01.jpg",
+     "predicted": "Corn_(maize)___Common_rust_",
+     "probability": 0.9993948936462402,
+     "probability_true": 0.9993948936462402,
+     "source_path": "raw/color/Corn_(maize)___Common_rust_/RS_Rust 2167.JPG",
+     "true": "Corn_(maize)___Common_rust_"
+    },
+    {
+     "correct": true,
+     "file": "predictions/t029-a-frac-0.5/02.jpg",
+     "predicted": "Corn_(maize)___Northern_Leaf_Blight",
+     "probability": 0.8875591158866882,
+     "probability_true": 0.8875591158866882,
+     "source_path": "raw/color/Corn_(maize)___Northern_Leaf_Blight/33f7df2b-c637-49f5-9c1d-7e0356471425___RS_NLB 3777.JPG",
+     "true": "Corn_(maize)___Northern_Leaf_Blight"
+    },
+    {
+     "correct": true,
+     "file": "predictions/t029-a-frac-0.5/03.jpg",
+     "predicted": "Grape___Black_rot",
+     "probability": 0.7139589786529541,
+     "probability_true": 0.7139589786529541,
+     "source_path": "raw/color/Grape___Black_rot/6c3e8837-3eb0-458f-937e-79cbbba40052___FAM_B.Rot 3137.JPG",
+     "true": "Grape___Black_rot"
+    },
+    {
+     "correct": true,
+     "file": "predictions/t029-a-frac-0.5/04.jpg",
+     "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+     "probability": 0.967046320438385,
+     "probability_true": 0.967046320438385,
+     "source_path": "raw/color/Orange___Haunglongbing_(Citrus_greening)/804e4ef7-603f-4f00-84b7-a5bf9d96a8af___CREC_HLB 6769.JPG",
+     "true": "Orange___Haunglongbing_(Citrus_greening)"
+    },
+    {
+     "correct": true,
+     "file": "predictions/t029-a-frac-0.5/05.jpg",
+     "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+     "probability": 0.9701952338218689,
+     "probability_true": 0.9701952338218689,
+     "source_path": "raw/color/Orange___Haunglongbing_(Citrus_greening)/c3802ae4-a4e4-4fbf-b264-e00b59041d7e___CREC_HLB 5587.JPG",
+     "true": "Orange___Haunglongbing_(Citrus_greening)"
+    },
+    {
+     "correct": true,
+     "file": "predictions/t029-a-frac-0.5/06.jpg",
+     "predicted": "Peach___Bacterial_spot",
+     "probability": 0.8637466430664062,
+     "probability_true": 0.8637466430664062,
+     "source_path": "raw/color/Peach___Bacterial_spot/605b381f-514a-492c-8917-507c5fe8f4aa___Rutg._Bact.S 1808.JPG",
+     "true": "Peach___Bacterial_spot"
+    },
+    {
+     "correct": true,
+     "file": "predictions/t029-a-frac-0.5/07.jpg",
+     "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+     "probability": 0.9883036613464355,
+     "probability_true": 0.9883036613464355,
+     "source_path": "raw/color/Tomato___Tomato_Yellow_Leaf_Curl_Virus/92be52f2-8218-498e-8d63-49a17404f626___YLCV_GCREC 2603.JPG",
+     "true": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+    },
+    {
+     "correct": false,
+     "file": "predictions/t029-a-frac-0.5/08.jpg",
+     "predicted": "Squash___Powdery_mildew",
+     "probability": 0.4377109110355377,
+     "probability_true": 0.33684372901916504,
+     "source_path": "raw/color/Apple___healthy/8c00ea10-bfc2-4d26-9dcf-afbf2dcd377a___RS_HL 7326.JPG",
+     "true": "Apple___healthy"
+    },
+    {
+     "correct": false,
+     "file": "predictions/t029-a-frac-0.5/09.jpg",
+     "predicted": "Tomato___healthy",
+     "probability": 0.5033136010169983,
+     "probability_true": 0.43086856603622437,
+     "source_path": "raw/color/Apple___healthy/98cfff90-4edc-4b41-b834-09d18d1c08ca___RS_HL 6142.JPG",
+     "true": "Apple___healthy"
+    },
+    {
+     "correct": false,
+     "file": "predictions/t029-a-frac-0.5/10.jpg",
+     "predicted": "Corn_(maize)___Common_rust_",
+     "probability": 0.47442826628685,
+     "probability_true": 0.3721996247768402,
+     "source_path": "raw/color/Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/0d13a6d5-7993-4a5d-beb1-4f38b7805fac___RS_GLSp 9303.JPG",
+     "true": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot"
+    },
+    {
+     "correct": false,
+     "file": "predictions/t029-a-frac-0.5/11.jpg",
+     "predicted": "Corn_(maize)___Northern_Leaf_Blight",
+     "probability": 0.5593903064727783,
+     "probability_true": 0.4390348792076111,
+     "source_path": "raw/color/Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/b50e4d92-099f-4213-b5b8-0f76afa10124___RS_GLSp 4675.JPG",
+     "true": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot"
+    },
+    {
+     "correct": false,
+     "file": "predictions/t029-a-frac-0.5/12.jpg",
+     "predicted": "Grape___Black_rot",
+     "probability": 0.3050648272037506,
+     "probability_true": 0.19942544400691986,
+     "source_path": "raw/color/Orange___Haunglongbing_(Citrus_greening)/daac65c8-f88d-48a5-9656-4a980ca715e8___CREC_HLB 7034.JPG",
+     "true": "Orange___Haunglongbing_(Citrus_greening)"
+    },
+    {
+     "correct": false,
+     "file": "predictions/t029-a-frac-0.5/13.jpg",
+     "predicted": "Apple___healthy",
+     "probability": 0.5377777814865112,
+     "probability_true": 0.1320512443780899,
+     "source_path": "raw/color/Soybean___healthy/7b68b3c0-6fc4-4755-9be5-13407d6cd021___RS_HL 4015.JPG",
+     "true": "Soybean___healthy"
+    },
+    {
+     "correct": false,
+     "file": "predictions/t029-a-frac-0.5/14.jpg",
+     "predicted": "Tomato___Target_Spot",
+     "probability": 0.44351476430892944,
+     "probability_true": 0.2574051022529602,
+     "source_path": "raw/color/Tomato___Late_blight/6d8ee18d-8dcf-48b1-aec6-60752c839ee1___RS_Late.B 6887.JPG",
+     "true": "Tomato___Late_blight"
+    },
+    {
+     "correct": false,
+     "file": "predictions/t029-a-frac-0.5/15.jpg",
+     "predicted": "Potato___Early_blight",
+     "probability": 0.6457515358924866,
+     "probability_true": 0.1928303837776184,
+     "source_path": "raw/color/Tomato___Septoria_leaf_spot/809498be-366e-420a-9351-9d7ec1916a4e___Matt.S_CG 7731.JPG",
+     "true": "Tomato___Septoria_leaf_spot"
+    }
+   ],
+   "images": 6382,
+   "recomputed": {
+    "accuracy": 0.8956439987464745,
+    "f1_macro": 0.8589151721392931
+   },
+   "recorded": {
+    "accuracy": 0.8956439987464745,
+    "f1_macro": 0.8589151721392931
+   },
+   "run_id": "t029-a-frac-0.5",
+   "split": "val",
+   "train_fraction": 0.5,
+   "weights_sha256": "e7e3acf48f2d78fc979aaf8be4e72412b0c7e4e65357b81b409788b7ed3b2e74"
+  },
+  {
+   "category": "FINAL",
+   "errors": 56,
+   "examples": [
+    {
+     "correct": true,
+     "file": "predictions/t029-final-b/00.jpg",
+     "predicted": "Apple___healthy",
+     "probability": 0.9999375939369202,
+     "probability_true": 0.9999375939369202,
+     "source_path": "raw/color/Apple___healthy/177523d1-d9b9-4ba5-94b9-22d5832aa664___RS_HL 5762.JPG",
+     "true": "Apple___healthy"
+    },
+    {
+     "correct": true,
+     "file": "predictions/t029-final-b/01.jpg",
+     "predicted": "Corn_(maize)___Common_rust_",
+     "probability": 0.9996602535247803,
+     "probability_true": 0.9996602535247803,
+     "source_path": "raw/color/Corn_(maize)___Common_rust_/RS_Rust 2044.JPG",
+     "true": "Corn_(maize)___Common_rust_"
+    },
+    {
+     "correct": true,
+     "file": "predictions/t029-final-b/02.jpg",
+     "predicted": "Corn_(maize)___healthy",
+     "probability": 0.999999463558197,
+     "probability_true": 0.999999463558197,
+     "source_path": "raw/color/Corn_(maize)___healthy/84f0155f-4c23-4c3a-8f67-bba9d355d608___R.S_HL 0611 copy 2.jpg",
+     "true": "Corn_(maize)___healthy"
+    },
+    {
+     "correct": true,
+     "file": "predictions/t029-final-b/03.jpg",
+     "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+     "probability": 0.9999999403953552,
+     "probability_true": 0.9999999403953552,
+     "source_path": "raw/color/Orange___Haunglongbing_(Citrus_greening)/303b0f35-51ca-46f8-860b-8307e0a2c944___UF.Citrus_HLB_Lab 0775.JPG",
+     "true": "Orange___Haunglongbing_(Citrus_greening)"
+    },
+    {
+     "correct": true,
+     "file": "predictions/t029-final-b/04.jpg",
+     "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+     "probability": 0.9999999403953552,
+     "probability_true": 0.9999999403953552,
+     "source_path": "raw/color/Orange___Haunglongbing_(Citrus_greening)/77438ed2-67a2-49c1-9a59-64b5404942a7___CREC_HLB 5047.JPG",
+     "true": "Orange___Haunglongbing_(Citrus_greening)"
+    },
+    {
+     "correct": true,
+     "file": "predictions/t029-final-b/05.jpg",
+     "predicted": "Orange___Haunglongbing_(Citrus_greening)",
+     "probability": 0.9999999403953552,
+     "probability_true": 0.9999999403953552,
+     "source_path": "raw/color/Orange___Haunglongbing_(Citrus_greening)/d9026e2c-b9bf-4d4f-959f-b18440a5ef5a___CREC_HLB 5114.JPG",
+     "true": "Orange___Haunglongbing_(Citrus_greening)"
+    },
+    {
+     "correct": true,
+     "file": "predictions/t029-final-b/06.jpg",
+     "predicted": "Tomato___Spider_mites Two-spotted_spider_mite",
+     "probability": 0.9950054883956909,
+     "probability_true": 0.9950054883956909,
+     "source_path": "raw/color/Tomato___Spider_mites Two-spotted_spider_mite/4ac9c932-72ee-45a7-8602-8fc1923e9e8e___Com.G_SpM_FL 9265.JPG",
+     "true": "Tomato___Spider_mites Two-spotted_spider_mite"
+    },
+    {
+     "correct": true,
+     "file": "predictions/t029-final-b/07.jpg",
+     "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+     "probability": 0.9999999403953552,
+     "probability_true": 0.9999999403953552,
+     "source_path": "raw/color/Tomato___Tomato_Yellow_Leaf_Curl_Virus/f8c39b13-b4d3-47d3-bf80-eba269f8c1b0___YLCV_NREC 2792.JPG",
+     "true": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+    },
+    {
+     "correct": false,
+     "file": "predictions/t029-final-b/08.jpg",
+     "predicted": "Blueberry___healthy",
+     "probability": 0.7739574909210205,
+     "probability_true": 0.21432137489318848,
+     "source_path": "raw/color/Apple___healthy/d6318793-dacc-4b58-bb19-043324042180___RS_HL 7246.JPG",
+     "true": "Apple___healthy"
+    },
+    {
+     "correct": false,
+     "file": "predictions/t029-final-b/09.jpg",
+     "predicted": "Potato___healthy",
+     "probability": 0.7054991126060486,
+     "probability_true": 6.242505037334922e-07,
+     "source_path": "raw/color/Cherry_(including_sour)___healthy/088b245d-2b68-4d2b-b7fe-0e9fc42131d3___JR_HL 4132.JPG",
+     "true": "Cherry_(including_sour)___healthy"
+    },
+    {
+     "correct": false,
+     "file": "predictions/t029-final-b/10.jpg",
+     "predicted": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+     "probability": 0.5214322805404663,
+     "probability_true": 0.47855567932128906,
+     "source_path": "raw/color/Tomato___Bacterial_spot/b1ad1aff-89ac-47fb-ba0b-d88f1517a63f___UF.GRC_BS_Lab Leaf 8824.JPG",
+     "true": "Tomato___Bacterial_spot"
+    },
+    {
+     "correct": false,
+     "file": "predictions/t029-final-b/11.jpg",
+     "predicted": "Tomato___Septoria_leaf_spot",
+     "probability": 0.6798930764198303,
+     "probability_true": 0.18401449918746948,
+     "source_path": "raw/color/Tomato___Early_blight/a8d430c0-7dff-4474-a6c1-1fd601198ff6___RS_Erly.B 7738.JPG",
+     "true": "Tomato___Early_blight"
+    },
+    {
+     "correct": false,
+     "file": "predictions/t029-final-b/12.jpg",
+     "predicted": "Tomato___Bacterial_spot",
+     "probability": 0.6940154433250427,
+     "probability_true": 0.01150693278759718,
+     "source_path": "raw/color/Tomato___Early_blight/e81dfd96-227c-41a7-8cf8-dbc14f2e4b33___RS_Erly.B 7407.JPG",
+     "true": "Tomato___Early_blight"
+    },
+    {
+     "correct": false,
+     "file": "predictions/t029-final-b/13.jpg",
+     "predicted": "Tomato___Septoria_leaf_spot",
+     "probability": 0.6884954571723938,
+     "probability_true": 0.30033186078071594,
+     "source_path": "raw/color/Tomato___Leaf_Mold/cc42f7f9-ecbf-4adf-b1df-1307218aac13___Crnl_L.Mold 8710.JPG",
+     "true": "Tomato___Leaf_Mold"
+    },
+    {
+     "correct": false,
+     "file": "predictions/t029-final-b/14.jpg",
+     "predicted": "Tomato___Septoria_leaf_spot",
+     "probability": 0.8130227327346802,
+     "probability_true": 0.10121015459299088,
+     "source_path": "raw/color/Tomato___Target_Spot/300a1a92-1ef2-4e5f-914a-58cb34268f89___Com.G_TgS_FL 9787.JPG",
+     "true": "Tomato___Target_Spot"
+    },
+    {
+     "correct": false,
+     "file": "predictions/t029-final-b/15.jpg",
+     "predicted": "Tomato___Bacterial_spot",
+     "probability": 0.8497790694236755,
+     "probability_true": 0.15019792318344116,
+     "source_path": "raw/color/Tomato___Tomato_Yellow_Leaf_Curl_Virus/e9a5328a-1144-4aaa-aab7-152ce75ce257___UF.GRC_YLCV_Lab 08431.JPG",
+     "true": "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+    }
+   ],
+   "images": 6382,
+   "recomputed": {
+    "accuracy": 0.9912253212159198,
+    "f1_macro": 0.9836362907779661
+   },
+   "recorded": {
+    "accuracy": 0.9912253212159198,
+    "f1_macro": 0.9836362907779661
+   },
+   "run_id": "t029-final-b",
+   "split": "val",
+   "train_fraction": 1.0,
+   "weights_sha256": "5b53fe78bbb72af01136435ebdbd32028a1a100e1836c1da29141c146d45ca0b"
+  }
+ ],
+ "seed": 42,
+ "thumbnail_pixels": 128
+}

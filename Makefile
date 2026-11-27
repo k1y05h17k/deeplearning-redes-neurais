@@ -164,6 +164,15 @@ results: ## Bundle the stored run results into reports/results/results.json
 		> reports/results/results.json.tmp
 	mv reports/results/results.json.tmp reports/results/results.json
 
+# Leaf thumbnails for the notebook (T-035): one train image per class and seeded right/wrong examples
+# on the validation split for the two frozen runs, on the CPU. Never reads the test split. Written to
+# artifacts/samples (writable in the container), then copied to the versioned reports/samples.
+SAMPLE_RUNS ?= t029-a-frac-0.5 t029-final-b
+samples: data-verify ## Write reports/samples (leaf thumbnails + validation examples; CPU, no test images)
+	$(RUN_CPU) python -m deeplearning_redes_neurais.samples $(SAMPLE_RUNS) --out artifacts/samples
+	@mkdir -p reports/samples
+	cp -R artifacts/samples/. reports/samples/
+
 # The report notebook on the CPU, without network, reading only reports/ (RF-08, RNF-08).
 # The versioned notebook has no outputs; the executed copy goes to notebooks/executed/ (ignored).
 notebook: ## Execute notebooks/relatorio.ipynb on the CPU into notebooks/executed/ (no training)
@@ -171,7 +180,7 @@ notebook: ## Execute notebooks/relatorio.ipynb on the CPU into notebooks/execute
 	$(COMPOSE) --profile lab run --rm -T --user "$$(id -u):$$(id -g)" notebook jupyter nbconvert --to notebook --execute \
 		--ExecutePreprocessor.timeout=600 relatorio.ipynb --output-dir executed --output relatorio.ipynb
 
-.PHONY: build-lab lab-data lab weights-ingest demo train test-eval results notebook
+.PHONY: build-lab lab-data lab weights-ingest demo train test-eval results samples notebook
 
 demo: ## Run the CPU demonstration and save its local run record
 	@set -e; commit=$$(git rev-parse HEAD); status=$$(git status --porcelain); \
